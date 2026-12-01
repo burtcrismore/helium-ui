@@ -1,0 +1,37 @@
+/*
+=================================================
+Modules
+================================================= 
+*/
+@use "base/settings" as *;
+@use "helpers/prefix" as *;
+
+/*
+=================================================
+Body
+================================================= 
+*/
+body {
+	background-color: token(color-surface-page);
+	color: token(color-content-default);
+	font-family: $font-face-family;
+	font-size: token(type-size-body);
+	line-height: token(type-leading-body);
+	font-weight: token(type-weight-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/*
+=================================================
+Font Face
+================================================= 
+*/
+@each $weight in $font-face-font-weight {
+	@font-face {
+		font-family: "#{$font-face-family}";
+		font-style: #{$font-face-style};
+		font-weight: #{$weight};
+		src: url("#{$font-face-file}-#{$weight}.#{$font-face-format}") format("#{$font-face-format}");
+	}
+}

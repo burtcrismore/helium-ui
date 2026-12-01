@@ -1,0 +1,25 @@
+/*
+=================================================
+Modules
+================================================= 
+*/
+@use "base/settings" as *;
+@use "mixins/utilities/utilities-space" as *;
+@use "helpers/prefix" as *;
+
+/*
+=================================================
+Spacing
+================================================= 
+*/
+$spacing-styles-map: (
+  section-space: (
+    margin-bottom: (
+      base: token(space-md-3),
+      md: token(space-lg-1),
+      lg: token(space-lg-3),
+    )
+  ),
+);
+
+@include utilities-space-styles($spacing-styles-map, $breakpoints);

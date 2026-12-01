@@ -1,0 +1,41 @@
+---
+import Section from "../regions/Section.astro";
+import ContentGrid from "../ContentGrid.astro";
+
+interface Props {
+  headline: string;
+  lead?: string;
+  class?: string;
+  headingId: string;
+  grid?: string;
+  spacing?: string;
+  span?: string;
+}
+
+const {
+  headline,
+  lead,
+  class: className,
+  headingId,
+  grid,
+  spacing,
+  span
+} = Astro.props;
+---
+
+<Section class={className} aria-labelledby={headingId}>
+  <ContentGrid grid={grid} spacing={spacing}>
+    <div class={span}>
+      <h1 class="headline mb-sm-5" id={headingId}>
+        {headline}
+      </h1>
+
+      {lead && <p class="lead mb-0">{lead}</p>}
+
+      <slot name="buttons" />
+    </div>
+  </ContentGrid>
+</Section>
+
+
+

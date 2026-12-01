@@ -1,0 +1,21 @@
+/*
+=================================================
+Modules
+================================================= 
+*/
+@use "base/settings" as *;
+@use "tokens/space" as *;
+@use "mixins/utilities/utilities-space" as *;
+
+/*
+=================================================
+Gap
+================================================= 
+*/
+$gap-map: (
+	"gap": g,
+	"row-gap": gy,
+	"column-gap": gx
+);
+
+@include utilities-space($prefix, $breakpoint-delimiter, $token-space-name, $gap-map, $token-space-alias, $breakpoints);

@@ -1,0 +1,117 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type TextTag =
+  | "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
+  | "p" | "span" | "div";
+
+interface Props extends HTMLAttributes<"div"> {
+  eyebrow?: string;
+  eyebrowTag?: TextTag;
+  eyebrowId?: string;
+
+  display1?: string;
+  display1Tag?: TextTag;
+  display2?: string;
+  display2Tag?: TextTag;
+
+  headline?: string;
+  headlineTag?: TextTag;
+  headlineId?: string;
+
+  heading?: string;
+  headingTag?: TextTag;
+  headingId?: string;
+
+  subheading?: string;
+  subheadingTag?: TextTag;
+
+  sideheading?: string;
+  sideheadingTag?: TextTag;
+
+  lead?: string;
+  fine?: string;
+}
+
+const {
+  class: className,
+
+  eyebrow,
+  eyebrowTag: EyebrowTag = "p",
+  eyebrowId,
+
+  display1,
+  display1Tag: Display1Tag = "h2",
+  display2,
+  display2Tag: Display2Tag = "h2",
+
+  headline,
+  headlineTag: HeadlineTag = "h2",
+  headlineId,
+
+  heading,
+  headingTag: HeadingTag = "h2",
+  headingId,
+
+  subheading,
+  subheadingTag: SubheadingTag = "h3",
+
+  sideheading,
+  sideheadingTag: SideheadingTag = "h3",
+
+  lead,
+  fine,
+
+  ...attrs
+} = Astro.props;
+---
+
+<div {...attrs} class:list={["content-block", className]}>
+  {eyebrow && (
+    <EyebrowTag class="eyebrow" id={eyebrowId}>
+      {eyebrow}
+    </EyebrowTag>
+  )}
+
+  {display1 && (
+    <Display1Tag class="display-1">
+      {display1}
+    </Display1Tag>
+  )}
+
+  {display2 && (
+    <Display2Tag class="display-2">
+      {display2}
+    </Display2Tag>
+  )}
+
+  {headline && (
+    <HeadlineTag class="headline" id={headlineId}>
+      {headline}
+    </HeadlineTag>
+  )}
+
+  {heading && (
+    <HeadingTag class="heading" id={headingId}>
+      {heading}
+    </HeadingTag>
+  )}
+
+  {subheading && (
+    <SubheadingTag class="subheading">
+      {subheading}
+    </SubheadingTag>
+  )}
+
+  {sideheading && (
+    <SideheadingTag class="sideheading">
+      {sideheading}
+    </SideheadingTag>
+  )}
+
+  {lead && <p class="lead">{lead}</p>}
+
+  {fine && <p class="fine">{fine}</p>}
+
+  <slot />
+</div>

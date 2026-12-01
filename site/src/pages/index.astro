@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../layouts/patterns/Hero.astro";
+import Button from "../components/Button.astro";
+import ButtonGroup from "../components/ButtonGroup.astro";
+import ContentGrid from "../layouts/ContentGrid.astro";
+import ContentBlock from "../layouts/ContentBlock.astro";
+import Section from "../layouts/regions/Section.astro";
+
+const seoContent = {
+	title: "Helium UI | Build faster",
+	description: "A lightweight design system system starter."
+}
+---
+
+<Base {seoContent}>
+
+	{/* HERO SECTION */}
+	<Section
+		class="hero section-space"
+		aria-labelledby="hero-section"
+	>
+		<ContentGrid
+			class="hero__content md:grid-col-9-3 py-md-4 sm:py-md-5 md:py-lg-3"
+		>
+			<ContentBlock
+				headline="A design-driven foundation for the web"
+				headlineTag="h1"
+				headingId="hero-section"
+				lead="Helium UI combines design tokens, Sass tools, reusable components, and utilities to help you build consistent, customizable web interfaces."
+			>
+				<ButtonGroup>
+					<Button
+						label="Get Started"
+						href="/get-started"
+						variant="primary"
+					/>
+					<Button
+						label="Explore Components"
+						href="/explore-components"
+						variant="secondary"
+					/>
+				</ButtonGroup>
+			</ContentBlock>
+		</ContentGrid>
+	</Section>
+
+	{/* WHY HELIUM SECTION */}
+	<Section 
+		class="section-space" 
+		aria-labelledby="why-helium"
+	>
+		<ContentGrid>
+			<ContentBlock
+				heading="Built for flexibility, Grounded in design"
+				headingId="why-helium"
+			>
+			</ContentBlock>
+		</ContentGrid>
+
+		<ContentGrid
+			class="md:grid-col-2 xl:grid-col-4 g-md-3"
+		>
+			<ContentBlock
+				subheading="Design-driven"
+			>
+				<i class="fa-regular fa-palette"></i>
+				<p>Create consistent interfaces with thoughtful foundations for color, typography, spacing, and layout.</p>
+			</ContentBlock>
+			<ContentBlock
+				subheading="Customizable"
+			>
+				<p>Adapt the foundation to your own design language without being locked into predefined styles.</p>
+			</ContentBlock>
+			<ContentBlock
+				subheading="Modular"
+			>
+				<p>Choose the tools, components, and utilities your project needs without unnecessary overhead.</p>
+			</ContentBlock>
+			<ContentBlock
+				subheading="Accessibility-minded"
+			>
+				<p>Support inclusive experiences through semantic markup and accessibility-conscious patterns.</p>
+			</ContentBlock>
+			
+		</ContentGrid>
+	</Section>
+
+	{/* WHY HELIUM SECTION */}
+	<Section 
+		class="section-space py-md-5"
+		aria-labelledby="whats-included"
+	>
+		<ContentGrid>
+			<ContentBlock
+				heading="The building blocks for better interfaces"
+				headingId="whats-included"
+			>
+			</ContentBlock>
+		</ContentGrid>
+
+		<ContentGrid
+			class="md:grid-col-3 g-md-5"
+		>
+			<ContentBlock
+				subheading="Foundations"
+			>
+				<p>Establish a consistent visual language with design tokens, typography, colors, spacing, and layout.</p>
+			</ContentBlock>
+			<ContentBlock
+				subheading="Components"
+			>
+				<p>Build interfaces with reusable, customizable elements for layouts and common UI patterns.</p>
+			</ContentBlock>
+			<ContentBlock
+				subheading="Utilities"
+			>
+				<p>Simplify everyday styling with focused helpers for accessibility, typography, images, and more.</p>
+			</ContentBlock>
+		</ContentGrid>
+	</Section>
+
+	{/* BUILD YOUR WAY SECTION */}
+	<Section 
+		class="section-space" 
+		aria-labelledby="build-your-way"
+	>
+		<ContentGrid>
+			<ContentBlock
+				heading="Build your way"
+				headingId="build-your-way"
+			>
+			</ContentBlock>
+		</ContentGrid>
+
+		<ContentGrid
+			class="md:grid-col-8-4 g-lg-5"
+		>
+			<ContentBlock
+			>
+				<p>Helium is for developers and design-minded teams who want more control over how their websites look and work. Whether you're starting a new project or working with an existing design system, Helium provides a flexible foundation without prescribing the final design.</p>
+			</ContentBlock>
+			<ContentBlock
+			>
+				<p>IMAGE HERE</p>
+			</ContentBlock>
+		</ContentGrid>
+	</Section>
+
+</Base>

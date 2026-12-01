@@ -1,0 +1,19 @@
+/*
+=================================================
+Modules
+================================================= 
+*/
+@use "base/settings" as *;
+@use "helpers/prefix" as *;
+@use "mixins/layout/breakpoint" as *;
+
+/* 
+=================================================
+Hero
+================================================= 
+*/
+.hero {
+	&__content {
+		border-bottom: 5px solid token(color-border-subtle);
+	}
+}

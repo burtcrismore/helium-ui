@@ -1,0 +1,15 @@
+---
+interface Props {
+	class?: string;
+}
+
+const {
+	class: className
+} = Astro.props;
+---
+
+<div class="container">
+	<div class:list={["grid", className]}>
+		<slot />
+	</div>
+</div>

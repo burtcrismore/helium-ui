@@ -1,0 +1,105 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "@styles/components/_button.scss";
+
+const iconNameMap = {
+	link: "fa-regular fa-chevron-right",
+	search: "fa-solid fa-magnifying-glass",
+	play: "fa-solid fa-play",
+	expand: "fa-solid fa-chevron-down",
+	modal: "fa-solid fa-window-restore"
+} as const;
+
+type SharedProps = {
+	class?: string;
+	label: string;
+	variant?: "primary" | "secondary" | "tertiary";
+	size?: "sm" | "md" | "lg";
+	fullWidth?: boolean;
+	iconOnly?: boolean;
+	icon?: keyof typeof iconNameMap;
+	iconPosition?: "left" | "right";
+};
+
+type LinkProps = Omit<HTMLAttributes<"a">, "class" | "size" | "type"> & {
+	href: string;
+	type?: never;
+};
+
+type NativeButtonProps = Omit<
+	HTMLAttributes<"button">,
+	"class" | "size" | "type"
+> & {
+	href?: never;
+	type?: "button" | "submit" | "reset";
+	target?: never;
+	rel?: never;
+};
+
+type Props = SharedProps & (LinkProps | NativeButtonProps);
+
+const {
+	class: className,
+	href,
+	label,
+	variant = "primary",
+	size = "md",
+	fullWidth = false,
+	iconOnly = false,
+	icon,
+	iconPosition = "right",
+	type = "button",
+	target,
+	rel,
+	...attrs
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+const iconClass = icon ? iconNameMap[icon] : undefined;
+const iconOnLeft = iconOnly || iconPosition === "left";
+
+const linkRel =
+	href && target === "_blank"
+		? [rel, "noopener"].filter(Boolean).join(" ")
+		: rel;
+---
+
+<Tag
+	{...attrs}
+	href={href}
+	type={href ? undefined : type}
+	target={href ? target : undefined}
+	rel={href ? linkRel : undefined}
+	class:list={[
+		"button",
+		`button--${variant}`,
+		`button--${size}`,
+		{
+			"button--full": fullWidth,
+			"button--icon-only": iconOnly,
+		},
+		className,
+	]}
+>
+	{
+		iconClass && iconOnLeft && (
+			<span
+				class:list={["button__icon", { "button__icon--left": !iconOnly }]}
+			>
+				<i class={iconClass} aria-hidden="true" />
+			</span>
+		)
+	}
+
+	<span class:list={["button__label", { "sr-only": iconOnly }]}>
+		{label}
+	</span>
+
+	{
+		iconClass && !iconOnLeft && (
+			<span class="button__icon button__icon--right">
+				<i class={iconClass} aria-hidden="true" />
+			</span>
+		)
+	}
+</Tag>
