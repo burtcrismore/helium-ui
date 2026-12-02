@@ -9,20 +9,29 @@ export default defineConfig({
       enabled: false
 	},
 
-  vite: {
-      css: {
-          preprocessorOptions: {
-              scss: {
-                  loadPaths: [
-                      './src/helium/scss/mixins/',
-                      './src/styles/',
-                      '../tools/'
-                  ],
-              }
-          },
-          transformer: "lightningcss",
-      }
-	},
+    vite: {
+    css: {
+        preprocessorOptions: {
+        scss: {
+            loadPaths: [
+            './src/styles/',
+            '../tools/',
+            ],
+        },
+        },
+        transformer: 'lightningcss',
+    },
+    build: {
+        cssMinify: 'lightningcss',
+        cssTarget: [
+        'chrome120',
+        'edge120',
+        'firefox121',
+        'safari17',
+        'ios17',
+        ],
+    },
+    },
 
   site: 'https://www.heliumui.com',
 	integrations: [
