@@ -21,7 +21,7 @@ const seoContent = {
 		aria-labelledby="hero-section"
 	>
 		<ContentGrid
-			class="hero__content md:grid-col-9-3 py-md-4 sm:py-md-5 md:py-lg-3"
+			class="hero__content md:grid-col-10-2 py-md-4 sm:py-md-5 md:py-lg-3"
 		>
 			<ContentBlock
 				headline="A design-driven foundation for the web"
@@ -31,16 +31,63 @@ const seoContent = {
 			>
 				<ButtonGroup>
 					<Button
+						size="lg"
+						label="Get Started"
+						href="/get-started"
+						variant="primary"
+						icon="link"
+					/>
+					<Button
+						label="Explore Components"
+						href="/components"
+						variant="secondary"
+					/>
+					<Button
+						size="sm"
+						label="Explore Components"
+						href="/components"
+						variant="secondary"
+					/>
+					<Button
+						size="sm"
+						label="Explore Components"
+						href="/components"
+						variant="tertiary"
+					/>
+				</ButtonGroup>
+
+				<ButtonGroup>
+					<Button
+						fullWidth
 						label="Get Started"
 						href="/get-started"
 						variant="primary"
 					/>
+				</ButtonGroup>
+
+				<ButtonGroup>
 					<Button
-						label="Explore Components"
-						href="/explore-components"
-						variant="secondary"
+						iconOnly
+						icon="link"
+						size="lg"
+						label="Link"
+						variant="primary"
+					/>
+					<Button
+						iconOnly
+						icon="link"
+						label="Link"
+						variant="primary"
+					/>
+					<Button
+						iconOnly
+						icon="link"
+						size="sm"
+						label="Link"
+						variant="primary"
 					/>
 				</ButtonGroup>
+
 			</ContentBlock>
 		</ContentGrid>
 	</Section>

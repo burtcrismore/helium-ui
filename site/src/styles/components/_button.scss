@@ -11,19 +11,25 @@ Button
 ================================================= 
 */
 .button {
-	font-size: token(type-size-button);
 	font-weight: token(type-weight-button);
 	line-height: token(type-leading-button);
 	text-decoration: none;
+	background-color: transparent;
 
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: all token(duration-moderate) token(timing-ease);
+	transition:
+		background-color token(duration-moderate) token(timing-fade),
+		color token(duration-moderate) token(timing-fade);
 	border: none;
 	border-radius: token(radius-full);
 
+
+	&__icon {
+		font-size: 1em;
+	}
 
 	&__icon--left {
 		margin-right: token(space-xs-5);
@@ -40,8 +46,22 @@ Button
 		outline-offset: 2px;
 	}
 
-	&--primary {
+	&--sm {
+		font-size: token(type-size-button-sm);
+		padding: token(space-xs-4) token(space-md-1);
+	}
+
+	&--md {
+		font-size: token(type-size-button);
 		padding: token(space-xs-5) token(space-md-2);
+	}
+
+	&--lg {
+		font-size: token(type-size-button-lg);
+		padding: token(space-sm-1) token(space-md-3);
+	}
+
+	&--primary {
 		background-color: token(color-action-primary);
 		color: token(color-action-content-primary);
 
@@ -51,9 +71,8 @@ Button
 	}
 
 	&--secondary {
-		padding: token(space-xs-5) token(space-md-2);
 		background-color: token(color-action-secondary);
-		color: token(color-content-secondary);
+		color: token(color-action-content-secondary);
 
 		&:hover {
 			background-color: token(color-action-secondary-hover);
@@ -61,17 +80,43 @@ Button
 	}
 
 	&--tertiary {
+		padding: 0;
 		color: token(color-action-content-tertiary);
 
 	}
 
-	&--full {
+	&--icon-only {
+		flex-shrink: 0;
+		padding: 0;
+
+		.button__icon {
+			display: flex;
+		}
+
+		&.button--sm {
+			width: token(space-md-3);
+			height: token(space-md-3);
+		}
+
+		&.button--md {
+			width: token(space-md-4);
+			height: token(space-md-4);
+		}
+
+		&.button--lg {
+			width: token(space-md-5);
+			height: token(space-md-5);
+		}
+	}
+
+	&--full-width {
 		display: flex;
 		width: 100%;
 	}
 
-	&__group {
+	&-group {
 		display: flex;
+		align-items: center;
 		gap: token(space-sm-3);
 		margin-top: token(space-md-2);
 	}

@@ -16,8 +16,6 @@ type SharedProps = {
 	variant?: "primary" | "secondary" | "tertiary";
 	size?: "sm" | "md" | "lg";
 	fullWidth?: boolean;
-	iconOnly?: boolean;
-	icon?: keyof typeof iconNameMap;
 	iconPosition?: "left" | "right";
 };
 
@@ -36,7 +34,11 @@ type NativeButtonProps = Omit<
 	rel?: never;
 };
 
-type Props = SharedProps & (LinkProps | NativeButtonProps);
+type IconProps =
+	| { iconOnly: true; icon: keyof typeof iconNameMap }
+	| { iconOnly?: false; icon?: keyof typeof iconNameMap };
+
+type Props = SharedProps & IconProps & (LinkProps | NativeButtonProps);
 
 const {
 	class: className,
@@ -54,28 +56,34 @@ const {
 	...attrs
 } = Astro.props;
 
-const Tag = href ? "a" : "button";
+const isLink = href !== undefined;
+
+if (isLink && href.trim() === "") {
+	throw new Error('Button: "href" must be a non-empty string. Omit it to render a native button.');
+}
+
+const Tag = isLink ? "a" : "button";
 const iconClass = icon ? iconNameMap[icon] : undefined;
 const iconOnLeft = iconOnly || iconPosition === "left";
 
 const linkRel =
-	href && target === "_blank"
+	isLink && target === "_blank"
 		? [rel, "noopener"].filter(Boolean).join(" ")
 		: rel;
 ---
 
 <Tag
 	{...attrs}
-	href={href}
-	type={href ? undefined : type}
-	target={href ? target : undefined}
-	rel={href ? linkRel : undefined}
+	href={isLink ? href : undefined}
+	type={isLink ? undefined : type}
+	target={isLink ? target : undefined}
+	rel={isLink ? linkRel : undefined}
 	class:list={[
 		"button",
 		`button--${variant}`,
 		`button--${size}`,
 		{
-			"button--full": fullWidth,
+			"button--full-width": fullWidth && !iconOnly,
 			"button--icon-only": iconOnly,
 		},
 		className,
