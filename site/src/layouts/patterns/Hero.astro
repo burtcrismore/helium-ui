@@ -1,41 +1,44 @@
 ---
 import Section from "../regions/Section.astro";
 import ContentGrid from "../ContentGrid.astro";
+import ContentBlock from "../ContentBlock.astro";
 
 interface Props {
-  headline: string;
-  lead?: string;
-  class?: string;
-  headingId: string;
-  grid?: string;
-  spacing?: string;
-  span?: string;
+	class?: string;
+	layout?: string;
+	headline: string;
+	headlineId: string;
+	lead?: string;
 }
 
 const {
-  headline,
-  lead,
-  class: className,
-  headingId,
-  grid,
-  spacing,
-  span
+	class: className,
+	layout,
+	headline,
+	headlineId,
+	lead
 } = Astro.props;
+
+const layouts = new Map([
+	["featured", "md:grid-col-9-3 py-md-4 sm:py-md-5 md:py-lg-3"],
+	["compact", "md:grid-col-9-3 py-md-1 sm:py-md-2 md:py-md-5"],
+]);
+
+const layoutClass = layouts.get(layout ?? "") ?? layout;
 ---
 
-<Section class={className} aria-labelledby={headingId}>
-  <ContentGrid grid={grid} spacing={spacing}>
-    <div class={span}>
-      <h1 class="headline mb-sm-5" id={headingId}>
-        {headline}
-      </h1>
-
-      {lead && <p class="lead mb-0">{lead}</p>}
-
-      <slot name="buttons" />
-    </div>
-  </ContentGrid>
+<Section
+	class:list={["hero", className]}
+	aria-labelledby={headlineId}
+>
+	<ContentGrid class:list={["hero__content", layoutClass]}>
+		<ContentBlock
+			{headline}
+			headlineTag="h1"
+			{headlineId}
+			{lead}
+		>
+			<slot />
+		</ContentBlock>
+	</ContentGrid>
 </Section>
-
-
-

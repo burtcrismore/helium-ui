@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import Section from "../../layouts/regions/Section.astro";
+import ContentGrid from "../../layouts/ContentGrid.astro";
+import ContentBlock from "../../layouts/ContentBlock.astro";
+import Hero from "../../layouts/patterns/Hero.astro";
+
+const seoContent = {
+	title: "Components | Helium UI",
+	description: "Explore Helium UI components with live previews and Astro code examples.",
+};
+---
+
+<Base {seoContent}>
+	<Hero
+		class="section-space"
+		layout="compact"
+		headline="Components"
+		headlineId="components"
+		lead="Explore Helium UI's reusable components through live previews and Astro code examples."
+	/>
+
+	<Section class="section-space" aria-labelledby="component-directory">
+		<ContentGrid>
+			<ContentBlock heading="Component directory" headingId="component-directory">
+				<ul>
+					<li>
+						<a href="/components/button/">Button</a>
+						<p>Trigger actions or link to another page with a range of variants, sizes, and icon options.</p>
+					</li>
+				</ul>
+			</ContentBlock>
+		</ContentGrid>
+	</Section>
+</Base>

@@ -45,6 +45,9 @@ Check the installed Astro version before applying documentation guidance.
 - Do not introduce inline styles or embedded <style> blocks in Astro components.
 - Import the appropriate SCSS partial into the corresponding Astro component or layout when needed.
 - Reuse existing styles and utilities before creating new SCSS files.
+- Place each prop on a separate line when an Astro component has multiple props.
+- Preserve existing indentation, whitespace, and section commenting conventions.
+- Reference existing files for formatting conventions before creating new files.
 
 ## Design Tokens
 
@@ -74,3 +77,9 @@ Check the installed Astro version before applying documentation guidance.
 - Check components for accessibility and responsive behavior where applicable.
 - Report any errors, warnings, or tests that couldn't be completed.
 - Never claim code has been tested unless the checks were actually performed.
+- Run Astro validation commands from the `site/` directory.
+- Run `npm run check` when validating Astro and TypeScript changes without generating a production build.
+- Run `npm run build` to validate and generate the production site. This command includes TypeScript validation.
+- Report any errors, warnings, or hints encountered during validation.
+- Do not bypass type checking or suppress errors to achieve a successful build.
+- Do not resolve unrelated validation issues without approval.

@@ -1,0 +1,35 @@
+---
+import Base from "./Base.astro";
+import Section from "./regions/Section.astro";
+import ContentGrid from "./ContentGrid.astro";
+import Hero from "./patterns/Hero.astro";
+
+interface Props {
+	seoContent: {
+		title: string;
+		description: string;
+	};
+	headline: string;
+	lead: string;
+}
+
+const { seoContent, headline, lead } = Astro.props;
+---
+
+<Base {seoContent}>
+	<Hero
+		class="section-space"
+		layout="compact"
+		{headline}
+		headlineId="component-headline"
+		{lead}
+	>
+		<p><a href="/components/">All components</a></p>
+	</Hero>
+
+	<Section class="section-space">
+		<ContentGrid class="g-md-3">
+			<slot />
+		</ContentGrid>
+	</Section>
+</Base>

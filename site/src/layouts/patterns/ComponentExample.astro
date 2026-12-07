@@ -1,0 +1,46 @@
+---
+import { Code } from "astro:components";
+import type { ComponentProps } from "astro/types";
+import ContentBlock from "../ContentBlock.astro";
+import "@styles/patterns/_component-example.scss";
+
+interface Props {
+	subheading: string;
+	description?: string;
+	code: string;
+	lang?: ComponentProps<typeof Code>["lang"];
+}
+
+const {
+	subheading,
+	description,
+	code,
+	lang = "astro"
+} = Astro.props;
+---
+
+<ContentBlock
+	class="component-example"
+	{subheading}
+>
+	{description && <p>{description}</p>}
+
+	<div class="component-example__panel">
+		<div class="component-example__preview">
+			<slot />
+		</div>
+
+		<details class="component-example__details">
+			<summary class="component-example__summary">
+				View code
+			</summary>
+
+			<Code
+				{code}
+				{lang}
+				class="component-example__code"
+				tabindex="0"
+			/>
+		</details>
+	</div>
+</ContentBlock>

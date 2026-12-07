@@ -1,0 +1,44 @@
+@use "helpers/prefix" as *;
+
+.component-example {
+	min-width: 0;
+
+	&__panel {
+		margin-top: token(space-sm-3);
+		border: 1px solid token(color-border-default);
+		border-radius: token(radius-md);
+	}
+
+	&__preview {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: token(space-sm-3);
+		padding: token(space-md-2);
+		background-color: token(color-surface-subtle);
+		border-start-start-radius: token(radius-md);
+		border-start-end-radius: token(radius-md);
+
+		> .button-group {
+			flex-wrap: wrap;
+			margin-top: token(space-0);
+		}
+	}
+
+	&__details {
+		border-top: 1px solid token(color-border-default);
+	}
+
+	&__summary {
+		padding: token(space-sm-3) token(space-md-2);
+		cursor: pointer;
+	}
+
+	&__code {
+		margin: token(space-0);
+		padding: token(space-md-2);
+		overflow-x: auto;
+		border-end-start-radius: token(radius-md);
+		border-end-end-radius: token(radius-md);
+	}
+}

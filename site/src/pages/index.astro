@@ -9,88 +9,35 @@ import Section from "../layouts/regions/Section.astro";
 
 const seoContent = {
 	title: "Helium UI | Build faster",
-	description: "A lightweight design system system starter."
+	description: "A lightweight design system starter."
 }
 ---
 
 <Base {seoContent}>
 
 	{/* HERO SECTION */}
-	<Section
-		class="hero section-space"
-		aria-labelledby="hero-section"
+	<Hero
+		class="section-space"
+		layout="featured"
+		headline="A design-driven foundation for the web"
+		headlineId="hero-section"
+		lead="Helium UI combines design tokens, Sass tools, reusable components, and utilities to help you build consistent, customizable web interfaces."
 	>
-		<ContentGrid
-			class="hero__content md:grid-col-10-2 py-md-4 sm:py-md-5 md:py-lg-3"
-		>
-			<ContentBlock
-				headline="A design-driven foundation for the web"
-				headlineTag="h1"
-				headingId="hero-section"
-				lead="Helium UI combines design tokens, Sass tools, reusable components, and utilities to help you build consistent, customizable web interfaces."
-			>
-				<ButtonGroup>
-					<Button
-						size="lg"
-						label="Get Started"
-						href="/get-started"
-						variant="primary"
-						icon="link"
-					/>
-					<Button
-						label="Explore Components"
-						href="/components"
-						variant="secondary"
-					/>
-					<Button
-						size="sm"
-						label="Explore Components"
-						href="/components"
-						variant="secondary"
-					/>
-					<Button
-						size="sm"
-						label="Explore Components"
-						href="/components"
-						variant="tertiary"
-					/>
-				</ButtonGroup>
+		<ButtonGroup>
+			<Button
+				label="Get Started"
+				href="/get-started"
+				variant="primary"
+				icon="link"
+			/>
+			<Button
+				label="Explore Components"
+				href="/components"
+				variant="secondary"
+			/>
+		</ButtonGroup>
 
-				<ButtonGroup>
-					<Button
-						fullWidth
-						label="Get Started"
-						href="/get-started"
-						variant="primary"
-					/>
-				</ButtonGroup>
-
-				<ButtonGroup>
-					<Button
-						iconOnly
-						icon="link"
-						size="lg"
-						label="Link"
-						variant="primary"
-					/>
-					<Button
-						iconOnly
-						icon="link"
-						label="Link"
-						variant="primary"
-					/>
-					<Button
-						iconOnly
-						icon="link"
-						size="sm"
-						label="Link"
-						variant="primary"
-					/>
-				</ButtonGroup>
-
-			</ContentBlock>
-		</ContentGrid>
-	</Section>
+	</Hero>
 
 	{/* WHY HELIUM SECTION */}
 	<Section 
@@ -133,7 +80,7 @@ const seoContent = {
 		</ContentGrid>
 	</Section>
 
-	{/* WHY HELIUM SECTION */}
+	{/* WHAT'S INCLUDED SECTION */}
 	<Section 
 		class="section-space py-md-5"
 		aria-labelledby="whats-included"
