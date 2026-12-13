@@ -49,6 +49,14 @@ Check the installed Astro version before applying documentation guidance.
 - Preserve existing indentation, whitespace, and section commenting conventions.
 - Reference existing files for formatting conventions before creating new files.
 
+## Production Assets
+
+- Preserve existing SCSS and JavaScript import conventions.
+- Maintain external, hashed stylesheets and selective component loading.
+- Follow the existing asset naming conventions in astro.config.mjs. Use lowercase, kebab-case filenames for standalone component stylesheets.
+- Preserve Lightning CSS, PurgeCSS and cache invalidation.
+- Validate that required styles, including dynamically applied classes, survive production optimization.
+
 ## Design Tokens
 
 - Treat Helium's design token system as the single source of truth for design values.

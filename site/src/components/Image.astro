@@ -1,0 +1,63 @@
+---
+import { Image as AstroImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+type Props = {
+	alt: string;
+	priority?: boolean;
+	sizes?: string;
+	class?: string;
+} & (
+	| { src: ImageMetadata; width?: number; height?: number }
+	| { src: string; width: number; height: number }
+);
+
+const {
+	src,
+	alt,
+	priority = false,
+	width,
+	height,
+	sizes,
+	class: className
+} = Astro.props;
+
+if (!src) {
+	throw new Error('Image: "src" is required.');
+}
+
+if ([width, height].some(value => value !== undefined && (!Number.isInteger(value) || value < 1))) {
+	throw new Error('Image: "width" and "height" must be positive integers when supplied.');
+}
+
+let imageSource;
+
+if (typeof src === "string") {
+	if (width === undefined || height === undefined) {
+		throw new Error('Image: URL sources require both "width" and "height".');
+	}
+
+	imageSource = { src, width, height, layout: "none" } as const;
+} else {
+	const scale = Math.min(1, (width ?? src.width) / src.width, (height ?? src.height) / src.height);
+
+	const imageWidth = Math.max(1, Math.round(src.width * scale));
+	const imageHeight = Math.max(1, Math.round(src.height * scale));
+	const defaultSizes = `auto, (min-width: ${imageWidth}px) ${imageWidth}px, 100vw`;
+
+	imageSource = {
+		src,
+		width: imageWidth,
+		height: imageHeight,
+		sizes: sizes ?? (priority ? undefined : defaultSizes),
+		layout: "constrained"
+	} as const;
+}
+---
+
+<AstroImage
+	{...imageSource}
+	{alt}
+	{priority}
+	class:list={["image-fluid", className]}
+/>

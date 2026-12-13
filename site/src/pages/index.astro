@@ -6,6 +6,8 @@ import ButtonGroup from "../components/ButtonGroup.astro";
 import ContentGrid from "../layouts/ContentGrid.astro";
 import ContentBlock from "../layouts/ContentBlock.astro";
 import Section from "../layouts/regions/Section.astro";
+import Image from "../components/Image.astro";
+import testImg from "../assets/images/alpine-lake-with-lupines-and-peaks.png";
 
 const seoContent = {
 	title: "Helium UI | Build faster",
@@ -136,7 +138,10 @@ const seoContent = {
 			</ContentBlock>
 			<ContentBlock
 			>
-				<p>IMAGE HERE</p>
+							<Image
+					src={testImg}
+					alt="Alpine lake with lupines and peaks"
+				/>
 			</ContentBlock>
 		</ContentGrid>
 	</Section>

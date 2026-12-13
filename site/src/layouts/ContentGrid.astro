@@ -1,15 +1,20 @@
 ---
 interface Props {
+	as?: "div" | "ul";
 	class?: string;
 }
 
 const {
+	as: Tag = "div",
 	class: className
 } = Astro.props;
 ---
 
 <div class="container">
-	<div class:list={["grid", className]}>
+	<Tag
+		class:list={["grid", { "content-grid": Tag === "ul" }, className]}
+		role={Tag === "ul" ? "list" : undefined}
+	>
 		<slot />
-	</div>
+	</Tag>
 </div>
