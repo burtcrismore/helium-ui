@@ -10,18 +10,14 @@
 	}
 
 	&__preview {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: token(space-sm-3);
 		padding: token(space-md-2);
 		background-color: token(color-surface-subtle);
 		border-start-start-radius: token(radius-md);
 		border-start-end-radius: token(radius-md);
 
-		> .button-group {
-			flex-wrap: wrap;
-			margin-top: token(space-0);
+		&--inverse {
+			background-color: token(color-surface-inverse);
+			color: token(color-content-inverse);
 		}
 	}
 

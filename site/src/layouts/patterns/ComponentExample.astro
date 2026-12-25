@@ -8,6 +8,7 @@ interface Props {
 	subheading: string;
 	description?: string;
 	code: string;
+	inverse?: boolean;
 	lang?: ComponentProps<typeof Code>["lang"];
 }
 
@@ -15,6 +16,7 @@ const {
 	subheading,
 	description,
 	code,
+	inverse = false,
 	lang = "astro"
 } = Astro.props;
 ---
@@ -26,7 +28,10 @@ const {
 	{description && <p>{description}</p>}
 
 	<div class="component-example__panel">
-		<div class="component-example__preview">
+		<div
+			class:list={["component-example__preview", { "component-example__preview--inverse": inverse }]}
+			data-surface={inverse ? "inverse" : undefined}
+		>
 			<slot />
 		</div>
 

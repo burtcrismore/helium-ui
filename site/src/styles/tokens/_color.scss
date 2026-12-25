@@ -66,6 +66,8 @@ $token-color-light: (
 	"content-inverse": "ink-100",
 	"content-link-default": "cobalt-600",
 	"content-link-default-hover": "cobalt-700",
+	"content-link-inverse": "cobalt-300",
+	"content-link-inverse-hover": "cobalt-200",
 	// "content-disbabled": "",
 	// "content-info": "",
 	// "content-success": "",
@@ -77,6 +79,8 @@ $token-color-light: (
 	"border-subtle": "ink-200",
 	"border-strong": "ink-500",
 	"border-inverse": "ink-100",
+	"border-focus": "cobalt-600",
+	"border-focus-inverse": "cobalt-300",
 	// "border-selected": "",
 	// "border-info": "",
 	// "border-success": "",
@@ -87,15 +91,23 @@ $token-color-light: (
 	"action-primary": "cobalt-600",
 	"action-primary-hover": "cobalt-700",
 	"action-content-primary": "ink-000",
+	"action-primary-inverse": "cobalt-300",
+	"action-primary-inverse-hover": "cobalt-200",
+	"action-content-primary-inverse": "ink-900",
 
 	"action-secondary": "ink-200",
 	"action-secondary-hover": "ink-400",
 	"action-content-secondary": "ink-900",
+	"action-secondary-inverse": "ink-200",
+	"action-secondary-inverse-hover": "ink-400",
+	"action-content-secondary-inverse": "ink-900",
 
 	// "action-tertiary": "",
-	"action-tertiary-hover": "ink-200",
+	// "action-tertiary-hover": "ink-200",
 	"action-content-tertiary": "cobalt-600",
 	"action-content-tertiary-hover": "cobalt-700",
+	"action-content-tertiary-inverse": "cobalt-300",
+	"action-content-tertiary-inverse-hover": "cobalt-200",
 	
 	"action-surface-inverse": "ink-100",
 	// "action-disabled": "",
@@ -117,6 +129,7 @@ $token-color-light: (
 );
 
 $token-color-dark: (
+	"surface-page": "ink-900"
 	// "action-primary": "cobalt-500",
 	// "action-primary-hover": "cobalt-600",
 	// "on-action": "ink-1000",

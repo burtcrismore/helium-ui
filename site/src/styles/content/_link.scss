@@ -1,0 +1,29 @@
+@use "helpers/prefix" as *;
+
+// Standard
+:where(a[href]:not(.button)) {
+	color: token(color-content-link-default);
+	text-decoration: underline;
+}
+
+:where(a[href]:not(.button):hover) {
+	color: token(color-content-link-default-hover);
+}
+
+:where(a[href]:not(.button):focus-visible) {
+	outline: 2px solid token(color-border-focus);
+	outline-offset: 2px;
+}
+
+// Inverse
+:where([data-surface="inverse"] a[href]:not(.button)) {
+	color: token(color-content-link-inverse);
+}
+
+:where([data-surface="inverse"] a[href]:not(.button):hover) {
+	color: token(color-content-link-inverse-hover);
+}
+
+:where([data-surface="inverse"] a[href]:not(.button):focus-visible) {
+	outline-color: token(color-border-focus-inverse);
+}

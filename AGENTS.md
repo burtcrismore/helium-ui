@@ -49,6 +49,22 @@ Check the installed Astro version before applying documentation guidance.
 - Preserve existing indentation, whitespace, and section commenting conventions.
 - Reference existing files for formatting conventions before creating new files.
 
+## Development Principles
+
+- **HTML-first architecture.** Design around clean, semantic HTML and CSS. Astro provides reusable markup and property management, and the resulting HTML must remain usable independently of Astro.
+- **Component independence.** Components must work independently of a particular parent component or layout. Avoid unnecessary wrappers, classes and dependencies. Follow BEM ownership conventions.
+- **Styling ownership.** Consuming components may control placement, alignment and surrounding spacing. Changes to the visual styling or interaction states of foundation elements or other reusable components require explicit approval.
+- **Documentation examples.** Display only the code necessary to demonstrate the component or feature. Include documentation-specific imports, layout wrappers and utilities only when relevant to the example.
+
+
+## CSS Property Conventions
+
+- Prefer logical CSS properties for content spacing, component sizing and flow-relative layouts.
+- Use physical properties when the design intentionally references a physical direction.
+- Do not refactor existing styles solely to convert physical properties to logical properties.
+- Prefer native CSS when it provides a clear benefit. Use Sass features when they improve readability, maintainability or reduce meaningful repetition.
+- Avoid unnecessary complexity and abstraction.
+
 ## Production Assets
 
 - Preserve existing SCSS and JavaScript import conventions.

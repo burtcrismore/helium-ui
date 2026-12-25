@@ -1,36 +1,87 @@
 /*
 =================================================
 Modules
-================================================= 
+=================================================
 */
 @use "helpers/prefix" as *;
 
 /*
 =================================================
 Card
-================================================= 
+=================================================
 */
-
 .card {
-	position: relative;
-	transition: all token(duration-fast) token(timing-move);
+	display: flex;
+	flex-direction: column;
+	inline-size: 100%;
+	min-inline-size: 0;
 
-	&:hover {
-		translate: 0 -.25rem;
-		box-shadow: token(elevation-high);
+	&__content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
 	}
 
-	&:focus-visible {
-		outline: 2px solid hotpink;
-		outline-offset: 2px;
-	}
+	&__footer {
+		display: flex;
+		margin-block-start: auto;
 
-	&__link {
-		text-decoration: none;
-		color: token(color-content-default);
-
-		&:focus {
-			outline: none;
+		&--center {
+			justify-content: center;
 		}
+
+		&--right {
+			justify-content: flex-end;
+		}
+	}
+
+	&--standard {
+		background-color: token(color-surface-default);
+		color: token(color-content-default);
+		border: 1px solid token(color-border-subtle);
+		border-radius: token(radius-lg);
+
+		.card__media {
+			aspect-ratio: 3 / 2;
+			overflow: hidden;
+			border-start-start-radius: inherit;
+			border-start-end-radius: inherit;
+
+			&:only-child {
+				border-radius: inherit;
+			}
+
+			> img {
+				display: block;
+				inline-size: 100%;
+				block-size: 100%;
+				object-fit: cover;
+			}
+		}
+
+		.card__content {
+			gap: token(space-sm-3);
+			padding: token(space-md-3);
+		}
+
+		.card__header .content-block {
+			display: flex;
+			flex-direction: column;
+			gap: token(space-xs-2);
+
+			> * {
+				margin: token(space-0);
+			}
+		}
+
+		.card__body > p:last-child {
+			margin-block-end: token(space-0);
+		}
+	}
+
+	&--inverse {
+		background-color: token(color-surface-inverse);
+		color: token(color-content-inverse);
+		border-color: token(color-border-inverse);
 	}
 }

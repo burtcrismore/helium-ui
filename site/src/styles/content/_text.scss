@@ -50,10 +50,23 @@ Lists
 ================================================= 
 */
 ul {
-	margin: token(space-md-2) 0;
-	padding: 0 0 0 token(space-md-5);
+	list-style-type: disc;
+	list-style-position: outside;
+	margin-block: token(space-md-2);
+	margin-inline: token(space-0);
+	padding: token(space-0);
+	padding-inline-start: token(space-sm-5);
 
-	li {
-		margin: token(space-sm-3) 0;
+	> li + li {
+		margin-block-start: token(space-sm-3);
+	}
+
+	> li > ul {
+		list-style-type: circle;
+		margin-block: token(space-sm-3);
+	}
+
+	> li > ul > li > ul {
+		list-style-type: square;
 	}
 }

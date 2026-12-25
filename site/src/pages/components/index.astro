@@ -4,10 +4,11 @@ import Section from "../../layouts/regions/Section.astro";
 import ContentGrid from "../../layouts/ContentGrid.astro";
 import ContentBlock from "../../layouts/ContentBlock.astro";
 import Hero from "../../layouts/patterns/Hero.astro";
+import Card from "../../components/Card.astro";
 
 const seoContent = {
 	title: "Components | Helium UI",
-	description: "Explore Helium UI components with live previews and Astro code examples.",
+	description: "Explore Helium UI components with live previews and code examples.",
 };
 ---
 
@@ -17,19 +18,41 @@ const seoContent = {
 		layout="compact"
 		headline="Components"
 		headlineId="components"
-		lead="Explore Helium UI's reusable components through live previews and Astro code examples."
+		lead="Explore Helium UI's reusable components through live previews and code examples."
 	/>
 
-	<Section class="section-space" aria-labelledby="component-directory">
-		<ContentGrid>
-			<ContentBlock heading="Component directory" headingId="component-directory">
-				<ul>
-					<li>
-						<a href="/components/button/">Button</a>
-						<p>Trigger actions or link to another page with a range of variants, sizes, and icon options.</p>
-					</li>
-				</ul>
+	<Section
+		class="section-space"
+		aria-labelledby="component-directory"
+	>
+		<ContentGrid class="lg:grid-col-8-4 mb-md-3">
+			<ContentBlock
+				heading="Building blocks for your website"
+				headingId="component-directory"
+			>
+				<p>Helium's components are designed to work independently or together, giving you the flexibility to build and customize your own experiences.</p>
 			</ContentBlock>
+		</ContentGrid>
+
+		<ContentGrid
+			as="ul"
+			class="md:grid-col-2 xl:grid-col-3 g-md-3"
+		>
+			<Card
+				listItem
+				header={{ subheading: "Button" }}
+				cta={{ label: "View Button", href: "/components/button/", icon: "link" }}
+			>
+				<p>Trigger actions or navigate between pages with customizable styles, sizes and icons.</p>
+			</Card>
+
+			<Card
+				listItem
+				header={{ subheading: "Card" }}
+				cta={{ label: "View Card", href: "/components/card/", icon: "link" }}
+			>
+				<p>Group related content and actions into flexible containers with customizable layouts.</p>
+			</Card>
 		</ContentGrid>
 	</Section>
 </Base>

@@ -1,0 +1,191 @@
+---
+import ComponentLayout from "../../layouts/ComponentLayout.astro";
+import ContentBlock from "../../layouts/ContentBlock.astro";
+import ContentGrid from "../../layouts/ContentGrid.astro";
+import ComponentExample from "../../layouts/patterns/ComponentExample.astro";
+import Card from "../../components/Card.astro";
+import placeholder from "../../assets/images/helium-nebula.png";
+
+const seoContent = {
+	title: "Card | Helium UI",
+	description: "Explore Helium UI Card surfaces, content, CTA options, and responsive groups with live previews and Astro code examples."
+};
+---
+
+<ComponentLayout
+	{seoContent}
+	headline="Card"
+	lead="Group related content with optional media, a heading, and a single action."
+>
+	<ContentBlock
+		heading="Examples"
+		headingId="examples"
+	>
+		<p>Pass image settings in <code>image</code>, ContentBlock typography and tags in <code>header</code>, and Button props in <code>cta</code>. Place body content in the default slot.</p>
+	</ContentBlock>
+
+	<ComponentExample
+		subheading="Standard Card"
+		description="Use the default surface and tertiary CTA for a featured item."
+		code={`<Card
+	image={{ src: placeholder, alt: "Soft clouds of interstellar gas and dust against a field of stars." }}
+	header={{ eyebrow: "Featured", subheading: "Card heading" }}
+	cta={{ label: "Learn more", href: "#examples", icon: "link" }}
+>
+	<p>A brief description that provides additional context and helps the reader understand what to expect.</p>
+</Card>`}
+	>
+		<Card
+			image={{ src: placeholder, alt: "Soft clouds of interstellar gas and dust against a field of stars." }}
+			header={{ eyebrow: "Featured", subheading: "Card heading" }}
+			cta={{ label: "Learn more", href: "#examples", icon: "link" }}
+		>
+			<p>A brief description that provides additional context and helps the reader understand what to expect.</p>
+		</Card>
+	</ComponentExample>
+
+	<ComponentExample
+		subheading="Inverse Card"
+		description="The inverse modifier applies contrasting surface, content, and action colors independently of the site theme."
+		code={`<Card
+	inverse
+	image={{ src: placeholder, alt: "Soft clouds of interstellar gas and dust against a field of stars." }}
+	header={{ eyebrow: "Featured", subheading: "Card heading" }}
+	cta={{ label: "Learn more", href: "/components/", icon: "link" }}
+>
+	<p>A brief description that provides additional context and helps the reader understand what to expect. The <a href="/components/button/">Button documentation</a> describes the available CTA variants.</p>
+</Card>`}
+	>
+		<Card
+			inverse
+			image={{ src: placeholder, alt: "Soft clouds of interstellar gas and dust against a field of stars." }}
+			header={{ eyebrow: "Featured", subheading: "Card heading" }}
+			cta={{ label: "Learn more", href: "/components/", icon: "link" }}
+		>
+			<p>A brief description that provides additional context and helps the reader understand what to expect. The <a href="/components/button/">Button documentation</a> describes the available CTA variants.</p>
+		</Card>
+	</ComponentExample>
+
+	<ComponentExample
+		subheading="CTA options"
+		description="Choose the Button variant appropriate to the action. Card uses the tertiary variant by default."
+		code={`<Card
+	header={{ subheading: "Get started" }}
+	cta={{ label: "Browse components", href: "/components/", variant: "primary" }}
+>
+	<p>Find the building blocks you need to start creating your interface.</p>
+</Card>
+<Card
+	header={{ subheading: "Compare actions" }}
+	cta={{ label: "View Button examples", href: "/components/button/", variant: "secondary" }}
+>
+	<p>Explore the available Button variants, sizes, and icon options.</p>
+</Card>
+<Card
+	header={{ subheading: "Learn by example" }}
+	cta={{ label: "Explore Cards", href: "#examples", icon: "link" }}
+>
+	<p>See how Cards combine content and actions in a flexible layout.</p>
+</Card>`}
+	>
+		<ContentGrid
+			container={false}
+			class="md:grid-col-2 xl:grid-col-3 g-md-3"
+		>
+			<Card
+				header={{ subheading: "Get started" }}
+				cta={{ label: "Browse components", href: "/components/", variant: "primary" }}
+			>
+				<p>Find the building blocks you need to start creating your interface.</p>
+			</Card>
+			<Card
+				header={{ subheading: "Compare actions" }}
+				cta={{ label: "View Button examples", href: "/components/button/", variant: "secondary" }}
+			>
+				<p>Explore the available Button variants, sizes, and icon options.</p>
+			</Card>
+			<Card
+				header={{ subheading: "Learn by example" }}
+				cta={{ label: "Explore Cards", href: "#examples", icon: "link" }}
+			>
+				<p>See how Cards combine content and actions in a flexible layout.</p>
+			</Card>
+		</ContentGrid>
+	</ComponentExample>
+
+	<ComponentExample
+		subheading="Card groups"
+		description="Use div for general content and article for independently meaningful content. Use ContentGrid as a list with listItem on each Card when the group represents a collection. Cards in a row share a height, and their CTAs align at the bottom."
+		code={`<ContentGrid
+	as="ul"
+	container={false}
+	class="md:grid-col-2 xl:grid-col-3 g-md-3"
+>
+	<Card
+		as="article"
+		listItem
+		header={{ subheading: "Plan the layout" }}
+		cta={{ label: "Explore Card examples", href: "#examples", icon: "link" }}
+	>
+		<p>Choose a responsive grid to arrange related content.</p>
+	</Card>
+	<Card
+		as="article"
+		listItem
+		header={{ subheading: "Write the content" }}
+		cta={{ label: "Browse components", href: "/components/", icon: "link" }}
+	>
+		<p>Give each Card a clear title and a short description. Use the body to explain what readers can expect when they follow its link.</p>
+	</Card>
+	<Card
+		as="article"
+		listItem
+		header={{ subheading: "Review actions" }}
+		cta={{ label: "View Button examples", href: "/components/button/", icon: "link" }}
+	>
+		<p>Before publishing, check that:</p>
+		<ul>
+			<li>Action labels are specific.</li>
+			<li>Destinations are relevant.</li>
+			<li>Each Card has one clear CTA.</li>
+		</ul>
+	</Card>
+</ContentGrid>`}
+	>
+		<ContentGrid
+			as="ul"
+			container={false}
+			class="md:grid-col-2 xl:grid-col-3 g-md-3"
+		>
+			<Card
+				as="article"
+				listItem
+				header={{ subheading: "Plan the layout" }}
+				cta={{ label: "Explore Card examples", href: "#examples", icon: "link" }}
+			>
+				<p>Choose a responsive grid to arrange related content.</p>
+			</Card>
+			<Card
+				as="article"
+				listItem
+				header={{ subheading: "Write the content" }}
+				cta={{ label: "Browse components", href: "/components/", icon: "link" }}
+			>
+				<p>Give each Card a clear title and a short description. Use the body to explain what readers can expect when they follow its link.</p>
+			</Card>
+			<Card
+				as="article"
+				listItem
+				header={{ subheading: "Review actions" }}
+				cta={{ label: "View Button examples", href: "/components/button/", icon: "link" }}
+			>
+				<p>Before publishing, check that:</p>
+				<ul>
+					<li>Action labels are specific.</li>
+					<li>Destinations are relevant.</li>
+					<li>Each Card has one clear CTA.</li>
+				</ul>
+			</Card>
+		</ContentGrid>
+	</ComponentExample>
+</ComponentLayout>

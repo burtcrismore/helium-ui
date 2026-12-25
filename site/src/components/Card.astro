@@ -1,0 +1,122 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import Image from "./Image.astro";
+import ContentBlock from "../layouts/ContentBlock.astro";
+import "@styles/components/_card.scss";
+
+type ContentBlockProps = ComponentProps<typeof ContentBlock>;
+const headerFields = ["eyebrow", "display1", "display2", "headline", "heading", "subheading", "sideheading", "lead", "fine"] as const;
+
+type CardHeader = Pick<
+	ContentBlockProps,
+	| (typeof headerFields)[number]
+	| "eyebrowTag" | "eyebrowId"
+	| "display1Tag" | "display2Tag"
+	| "headlineTag" | "headlineId"
+	| "headingTag" | "headingId"
+	| "subheadingTag" | "sideheadingTag"
+>;
+
+type CardCTA = ComponentProps<typeof Button> & {
+	inverse?: never;
+	alignment?: "left" | "center" | "right";
+};
+
+interface Props {
+	variant?: "standard";
+	as?: "div" | "article";
+	listItem?: boolean;
+	inverse?: boolean;
+	class?: string;
+	image?: ComponentProps<typeof Image>;
+	header?: CardHeader;
+	cta?: CardCTA;
+}
+
+const {
+	variant = "standard",
+	as: Tag = "div",
+	listItem = false,
+	inverse = false,
+	class: className,
+	image,
+	header,
+	cta
+} = Astro.props;
+
+const headerProps = { ...header };
+for (const field of headerFields) {
+	if (!headerProps[field]?.trim()) delete headerProps[field];
+}
+const hasHeader = headerFields.some(field => Boolean(headerProps[field]));
+const body = !listItem && Astro.slots.has("default") ? await Astro.slots.render("default") : "";
+const hasBody = Boolean(body.replace(/<!--[\s\S]*?-->/g, "").trim());
+
+let buttonProps;
+let footerAlignment: NonNullable<CardCTA["alignment"]> = "left";
+
+if (cta) {
+	const { alignment = "left", ...props } = cta;
+	footerAlignment = alignment;
+	buttonProps = props;
+}
+
+const hasContent = hasHeader || hasBody || Boolean(buttonProps);
+---
+
+{listItem ? (
+	<li>
+		<Card
+			{...Astro.props}
+			listItem={false}
+		>
+			<slot />
+		</Card>
+	</li>
+) : (
+	<Tag
+		class:list={[
+			"card",
+			{
+				"card--standard": variant === "standard",
+				"card--inverse": inverse
+			},
+			className
+		]}
+		data-surface={inverse ? "inverse" : undefined}
+	>
+		{image && (
+			<div class="card__media">
+				<Image {...image} />
+			</div>
+		)}
+		{hasContent && (
+			<div class="card__content">
+				{hasHeader && (
+					<div class="card__header">
+						<ContentBlock {...headerProps} />
+					</div>
+				)}
+				{hasBody && <div class="card__body" set:html={body} />}
+				{buttonProps && (
+					<div class:list={[
+						"card__footer",
+						{
+							"card__footer--center": footerAlignment === "center",
+							"card__footer--right": footerAlignment === "right"
+						}
+					]}>
+						<Button
+							{...buttonProps}
+							{inverse}
+							variant={buttonProps.variant ?? "tertiary"}
+							size={buttonProps.size ?? "md"}
+						/>
+					</div>
+				)}
+			</div>
+		)}
+	</Tag>
+)}

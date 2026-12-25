@@ -14,6 +14,7 @@ Button
 	font-weight: token(type-weight-button);
 	line-height: token(type-leading-button);
 	text-decoration: none;
+	text-align: center;
 	background-color: transparent;
 
 	display: inline-flex;
@@ -32,17 +33,17 @@ Button
 	}
 
 	&__icon--left {
-		margin-right: token(space-xs-5);
+		margin-right: token(space-xs-2);
 	}
 	&__icon--right {
-		margin-left: token(space-xs-5);
+		margin-left: token(space-xs-2);
 	}
 
 	&:focus {
 		outline: none;
 	}
 	&:focus-visible {
-		outline: 2px solid hotpink;
+		outline: 2px solid token(color-border-focus);
 		outline-offset: 2px;
 	}
 
@@ -83,6 +84,41 @@ Button
 		padding: 0;
 		color: token(color-action-content-tertiary);
 
+		&:hover {
+			color: token(color-action-content-tertiary-hover);
+		}
+	}
+
+	&--inverse {
+		&:focus-visible {
+			outline-color: token(color-border-focus-inverse);
+		}
+
+		&.button--primary {
+			background-color: token(color-action-primary-inverse);
+			color: token(color-action-content-primary-inverse);
+
+			&:hover {
+				background-color: token(color-action-primary-inverse-hover);
+			}
+		}
+
+		&.button--secondary {
+			background-color: token(color-action-secondary-inverse);
+			color: token(color-action-content-secondary-inverse);
+
+			&:hover {
+				background-color: token(color-action-secondary-inverse-hover);
+			}
+		}
+
+		&.button--tertiary {
+			color: token(color-action-content-tertiary-inverse);
+
+			&:hover {
+				color: token(color-action-content-tertiary-inverse-hover);
+			}
+		}
 	}
 
 	&--icon-only {
@@ -114,11 +150,11 @@ Button
 		width: 100%;
 	}
 
-	&-group {
-		display: flex;
-		align-items: center;
-		gap: token(space-sm-3);
-		margin-top: token(space-md-2);
-	}
+}
 
+:where(.button-group) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: token(space-sm-3);
 }
