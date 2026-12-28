@@ -3,11 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import "@styles/components/_button.scss";
 
 const iconNameMap = {
-	link: "fa-regular fa-chevron-right",
-	search: "fa-solid fa-magnifying-glass",
-	play: "fa-solid fa-play",
-	expand: "fa-solid fa-chevron-down",
-	modal: "fa-solid fa-window-restore"
+	link: "fa-regular fa-arrow-right"
 } as const;
 
 type SharedProps = {
@@ -65,7 +61,7 @@ if (isLink && href.trim() === "") {
 }
 
 const Tag = isLink ? "a" : "button";
-const iconClass = icon ? iconNameMap[icon] : undefined;
+const iconClass = icon ? [iconNameMap[icon], { "fa-width-auto": !iconOnly }] : undefined;
 const iconOnLeft = iconOnly || iconPosition === "left";
 
 const linkRel =
@@ -94,11 +90,10 @@ const linkRel =
 >
 	{
 		iconClass && iconOnLeft && (
-			<span
-				class:list={["button__icon", { "button__icon--left": !iconOnly }]}
-			>
-				<i class={iconClass} aria-hidden="true" />
-			</span>
+			<i
+				class:list={iconClass}
+				aria-hidden="true"
+			/>
 		)
 	}
 
@@ -108,9 +103,10 @@ const linkRel =
 
 	{
 		iconClass && !iconOnLeft && (
-			<span class="button__icon button__icon--right">
-				<i class={iconClass} aria-hidden="true" />
-			</span>
+			<i
+				class:list={iconClass}
+				aria-hidden="true"
+			/>
 		)
 	}
 </Tag>

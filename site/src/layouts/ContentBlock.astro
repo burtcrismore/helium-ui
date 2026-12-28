@@ -6,6 +6,16 @@ type TextTag =
   | "p" | "span" | "div";
 
 interface Props extends HTMLAttributes<"div"> {
+  icon?: {
+    name: string;
+    style?: "regular" | "brands";
+    color?:
+      | "brand-primary"
+      | "brand-secondary"
+      | "content-subtle"
+      | "content-inverse";
+  };
+
   eyebrow?: string;
   eyebrowTag?: TextTag;
   eyebrowId?: string;
@@ -35,6 +45,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const {
   class: className,
+  icon,
 
   eyebrow,
   eyebrowTag: EyebrowTag = "p",
@@ -67,6 +78,18 @@ const {
 ---
 
 <div {...attrs} class:list={["content-block", className]}>
+  {icon && (
+    <i
+      class:list={[
+        "content-block__icon",
+        `fa-${icon.style ?? "regular"}`,
+        `fa-${icon.name}`,
+        icon.color && `content-block__icon--${icon.color}`,
+      ]}
+      aria-hidden="true"
+    />
+  )}
+
   {eyebrow && (
     <EyebrowTag class="eyebrow" id={eyebrowId}>
       {eyebrow}

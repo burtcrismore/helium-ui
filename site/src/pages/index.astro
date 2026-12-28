@@ -7,7 +7,8 @@ import ContentGrid from "../layouts/ContentGrid.astro";
 import ContentBlock from "../layouts/ContentBlock.astro";
 import Section from "../layouts/regions/Section.astro";
 import Image from "../components/Image.astro";
-import testImg from "../assets/images/alpine-lake-with-lupines-and-peaks.png";
+import testImg from "../assets/images/helium-nebula.png";
+import Card from "../components/Card.astro";
 
 const seoContent = {
 	title: "Helium UI | Build faster",
@@ -48,11 +49,12 @@ const seoContent = {
 	>
 		<ContentGrid>
 			<ContentBlock
-				heading="Built for flexibility, Grounded in design"
+				heading="Built for flexibility, grounded in design"
 				headingId="why-helium"
 			>
 			</ContentBlock>
 		</ContentGrid>
+
 
 		<ContentGrid
 			class="md:grid-col-2 xl:grid-col-4 g-md-3"
@@ -60,7 +62,6 @@ const seoContent = {
 			<ContentBlock
 				subheading="Design-driven"
 			>
-				<i class="fa-regular fa-palette"></i>
 				<p>Create consistent interfaces with thoughtful foundations for color, typography, spacing, and layout.</p>
 			</ContentBlock>
 			<ContentBlock
@@ -78,7 +79,6 @@ const seoContent = {
 			>
 				<p>Support inclusive experiences through semantic markup and accessibility-conscious patterns.</p>
 			</ContentBlock>
-			
 		</ContentGrid>
 	</Section>
 
@@ -98,21 +98,33 @@ const seoContent = {
 		<ContentGrid
 			class="md:grid-col-3 g-md-5"
 		>
-			<ContentBlock
-				subheading="Foundations"
+			<Card
+				header={{
+					icon: { name: "palette", color:"brand-secondary" },
+					subheading: "Foundations"
+				}}
+				cta={{ label: "Explore Foundations", href: "/foundations", icon: "link" }}
 			>
 				<p>Establish a consistent visual language with design tokens, typography, colors, spacing, and layout.</p>
-			</ContentBlock>
-			<ContentBlock
-				subheading="Components"
+			</Card>
+			<Card
+				header={{
+					icon: { name: "cubes", color:"brand-secondary" },
+					subheading: "Explore Components"
+				}}
+				cta={{ label: "Explore Components", href: "/components", icon: "link" }}
 			>
 				<p>Build interfaces with reusable, customizable elements for layouts and common UI patterns.</p>
-			</ContentBlock>
-			<ContentBlock
-				subheading="Utilities"
+			</Card>
+			<Card
+				header={{
+					icon: { name: "toolbox", color:"brand-secondary" },
+					subheading: "Utilities"
+				}}
+				cta={{ label: "Explore Utilities", href: "/utilities", icon: "link" }}
 			>
 				<p>Simplify everyday styling with focused helpers for accessibility, typography, images, and more.</p>
-			</ContentBlock>
+			</Card>
 		</ContentGrid>
 	</Section>
 
@@ -140,7 +152,7 @@ const seoContent = {
 			>
 							<Image
 					src={testImg}
-					alt="Alpine lake with lupines and peaks"
+					alt="Soft clouds of interstellar gas and dust against a field of stars."
 				/>
 			</ContentBlock>
 		</ContentGrid>

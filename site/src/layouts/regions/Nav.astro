@@ -36,9 +36,18 @@ const currentPath = Astro.url.pathname;
 				))}
 			</ul>
 			<div class="header-nav__control">
-				<button id="theme-toggle" class="header-nav__theme-switcher">
-					<div class="icon-sun"><i class="fa-regular fa-sun-bright"></i></div>
-					<div class="icon-moon none"><i class="fa-regular fa-moon"></i></div>
+				<button
+					id="theme-toggle"
+					class="header-nav__theme-switcher"
+					type="button"
+					aria-label="Switch to dark theme"
+				>
+					<span class="icon-sun" aria-hidden="true">
+						<i class="fa-regular fa-sun-bright"></i>
+					</span>
+					<span class="icon-moon none" aria-hidden="true">
+						<i class="fa-regular fa-moon"></i>
+					</span>
 				</button>
 			</div>
 		</div>

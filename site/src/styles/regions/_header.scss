@@ -100,18 +100,24 @@ Header Nav
 			&:before {
 				content: "";
 				border-left: 1px solid token(color-border-subtle);
-				padding-right: token(space-md-1);
+				padding-right: token(space-xs-1);
 			}
 		}
 		&__theme-switcher {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			vertical-align: middle;
+			width: token(size-md-4);
+			height: token(size-md-4);
 			border: none;
 			background: none;
 			cursor: pointer;
 			padding: 0;
 
-			.icon-sun, .icon-moon {
-				width: 20px;
-				height: 20px;
+			&:focus-visible {
+				outline: 2px solid token(color-border-focus);
+				outline-offset: 2px;
 			}
 		}
 	}

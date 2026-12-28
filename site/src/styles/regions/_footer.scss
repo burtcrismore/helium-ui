@@ -40,13 +40,10 @@ Footer
 	}
 
 	&__social {
-		font-size: token(font-size-h6);
+		display: inline-flex;
+		align-items: center;
+		gap: token(space-xs-5);
 		padding-right: token(space-sm-4);
-		color: token(color-neutral-500);
-
-		&:hover {
-			color: token(color-primary-400);
-		}
 	}
 
 	&__divider {
@@ -56,10 +53,6 @@ Footer
 
 	&__link {
 		text-decoration: none;
-		color: token(color-neutral-500);
-
-		&:hover {
-			color: token(color-primary-400);
-		}
+		color: token(color-content-default);
 	}
 }

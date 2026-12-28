@@ -20,24 +20,13 @@ Button
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: token(space-xs-5);
 	cursor: pointer;
 	transition:
 		background-color token(duration-moderate) token(timing-fade),
 		color token(duration-moderate) token(timing-fade);
 	border: none;
 	border-radius: token(radius-full);
-
-
-	&__icon {
-		font-size: 1em;
-	}
-
-	&__icon--left {
-		margin-right: token(space-xs-2);
-	}
-	&__icon--right {
-		margin-left: token(space-xs-2);
-	}
 
 	&:focus {
 		outline: none;
@@ -125,23 +114,19 @@ Button
 		flex-shrink: 0;
 		padding: 0;
 
-		.button__icon {
-			display: flex;
-		}
-
 		&.button--sm {
-			width: token(space-md-3);
-			height: token(space-md-3);
+			width: token(size-md-3);
+			height: token(size-md-3);
 		}
 
 		&.button--md {
-			width: token(space-md-4);
-			height: token(space-md-4);
+			width: token(size-md-4);
+			height: token(size-md-4);
 		}
 
 		&.button--lg {
-			width: token(space-md-5);
-			height: token(space-md-5);
+			width: token(size-md-5);
+			height: token(size-md-5);
 		}
 	}
 

@@ -56,14 +56,41 @@ Check the installed Astro version before applying documentation guidance.
 - **Styling ownership.** Consuming components may control placement, alignment and surrounding spacing. Changes to the visual styling or interaction states of foundation elements or other reusable components require explicit approval.
 - **Documentation examples.** Display only the code necessary to demonstrate the component or feature. Include documentation-specific imports, layout wrappers and utilities only when relevant to the example.
 
+## Styling Ownership and Contextual Overrides
+
+- Define default styles at their source so reusable components provide a consistent foundation across implementations.
+- Allow consuming components and patterns to apply contextual overrides when their design requires them.
+- Keep overrides targeted, intentional, and scoped to the consuming component or pattern.
+- Maintain a clear separation between a reusable component's internal styling and its surrounding layout.
+- Avoid blanket resets that unnecessarily replace established default styles.
+- Prefer stylesheet-based contextual overrides over introducing component props solely for styling adjustments.
+- Use existing design tokens for both default styles and contextual overrides.
+
 
 ## CSS Property Conventions
 
-- Prefer logical CSS properties for content spacing, component sizing and flow-relative layouts.
-- Use physical properties when the design intentionally references a physical direction.
-- Do not refactor existing styles solely to convert physical properties to logical properties.
-- Prefer native CSS when it provides a clear benefit. Use Sass features when they improve readability, maintainability or reduce meaningful repetition.
-- Avoid unnecessary complexity and abstraction.
+- Use traditional CSS properties for sizing, spacing, positioning,
+  and borders.
+- Reserve logical CSS properties for specific typography or
+  writing-mode requirements.
+- Do not introduce logical properties solely as modern
+  alternatives to traditional properties.
+- Obtain approval before introducing exceptions.
+
+## Icon Conventions
+
+- Prefer Font Awesome's native capabilities over custom CSS overrides.
+- Allow icons to inherit font size and color unless an explicit size or color is required.
+- Use sizing tokens through font-size when explicit Font Awesome icon sizing is required.
+- Rely on Font Awesome's native SVG dimensions and sizing utilities. Do not override SVG width and height.
+- Use fa-width-auto for icons alongside text when precise spacing is needed.
+- Retain Font Awesome's default fixed-width canvas when consistent alignment or interchangeable icons are needed.
+- Prefer native CSS layout techniques for icon alignment.
+- Avoid unnecessary fixed dimensions and add icon wrappers only when they serve a specific styling, layout or behavioral purpose.
+- Size interactive targets independently of the icon artwork. Use padding or explicit element dimensions where necessary to provide an appropriate interactive target.
+- Provide accessible names for icon-only controls and hide decorative icons from assistive technology.
+- Verify icon availability in the existing Font Awesome assets before use.
+- Avoid global Font Awesome overrides and unnecessary icon abstractions.
 
 ## Production Assets
 
@@ -76,8 +103,14 @@ Check the installed Astro version before applying documentation guidance.
 ## Design Tokens
 
 - Treat Helium's design token system as the single source of truth for design values.
-- Always use existing design tokens where applicable, including color, typography, spacing, radius, elevation, motion, and opacity.
+- Always use existing design tokens where applicable, including color, typography, spacing, sizing, radius, elevation, motion, and opacity.
 - Use the established token() function when referencing design tokens in SCSS.
+- Use spacing tokens for padding, margins and gaps.
+- Use one shared sizing token family for icon artwork, interactive targets and other small UI elements.
+- Use sizing tokens for explicit element dimensions, including width, height, and minimum and maximum dimensions.
+- Use typography tokens for text sizing.
+- Do not use spacing and sizing tokens interchangeably, even when their values match.
+- Prefer natural element dimensions, padding and CSS layout over unnecessary explicit dimensions.
 - Do not introduce hardcoded design values where an appropriate token exists.
 - Do not introduce component-specific CSS custom properties.
 - Do not introduce calc() expressions without explicit approval.

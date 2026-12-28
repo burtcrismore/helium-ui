@@ -1,0 +1,113 @@
+@use "helpers/prefix" as *;
+
+.component-example {
+	min-width: 0;
+
+	&__panel {
+		margin-top: token(space-sm-3);
+		border: 1px solid token(color-border-default);
+		border-radius: token(radius-md);
+	}
+
+	&__preview {
+		padding: token(space-md-2);
+		background-color: token(color-surface-subtle);
+		border-radius: token(radius-md) token(radius-md) 0 0;
+
+		&--inverse {
+			background-color: token(color-surface-inverse);
+			color: token(color-content-inverse);
+		}
+	}
+
+	&__details {
+		border-top: 1px solid token(color-border-default);
+	}
+
+	&__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: token(space-sm-3) token(space-md-2);
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+	}
+
+	&__chevron,
+	&__copy {
+		width: token(size-md-4);
+	}
+
+	&__chevron {
+		display: flex;
+		justify-content: center;
+	}
+
+	&__details[open] &__chevron {
+		transform: rotate(180deg);
+	}
+
+	&__toolbar {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		padding: token(space-0) token(space-md-2);
+		border-top: 1px solid token(color-border-default);
+
+		[role="status"]:not(.sr-only) {
+			flex-basis: 100%;
+			padding-bottom: token(space-sm-3);
+		}
+	}
+
+	&__tabs:not([hidden]) {
+		display: flex;
+		gap: token(space-md-2);
+	}
+
+	&__tab,
+	&__copy,
+	&__label {
+		padding: token(space-sm-3) token(space-0);
+	}
+
+	&__tab,
+	&__copy {
+		background: transparent;
+		border: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid token(color-border-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	&__tab[aria-selected="true"] {
+		box-shadow: inset 0 -2px currentColor;
+		font-weight: token(type-weight-button);
+	}
+
+	&__copy {
+		margin-left: auto;
+		line-height: token(type-leading-button);
+	}
+
+	&__tabpanel > &__label:not([hidden]) {
+		display: block;
+		padding-left: token(space-md-2);
+		padding-right: token(space-md-2);
+	}
+
+	&__code {
+		margin: token(space-0);
+		padding: token(space-md-2);
+		overflow-x: auto;
+		border-radius: 0 0 token(radius-md) token(radius-md);
+	}
+}

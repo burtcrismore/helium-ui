@@ -1,7 +1,7 @@
 ---
 import ComponentLayout from "../../layouts/ComponentLayout.astro";
 import ContentBlock from "../../layouts/ContentBlock.astro";
-import ComponentExample from "../../layouts/patterns/ComponentExample.astro";
+import ComponentExample from "../../layouts/examples/ComponentExample.astro";
 import Button from "../../components/Button.astro";
 import ButtonGroup from "../../components/ButtonGroup.astro";
 
@@ -20,9 +20,21 @@ const seoContent = {
 		<p>Use a button for an action. Pass an <code>href</code> when the control navigates to another page.</p>
 	</ContentBlock>
 
-	<ComponentExample subheading="Variants" code={`<Button label="Primary" variant="primary" />
+	<ComponentExample
+		subheading="Variants"
+		htmlCode={`<button type="button" class="button button--primary button--md">
+	<span class="button__label">Primary</span>
+</button>
+<button type="button" class="button button--secondary button--md">
+	<span class="button__label">Secondary</span>
+</button>
+<button type="button" class="button button--tertiary button--md">
+	<span class="button__label">Tertiary</span>
+</button>`}
+		astroCode={`<Button label="Primary" variant="primary" />
 <Button label="Secondary" variant="secondary" />
-<Button label="Tertiary" variant="tertiary" />`}>
+<Button label="Tertiary" variant="tertiary" />`}
+	>
 		<ButtonGroup>
 			<Button label="Primary" variant="primary" />
 			<Button label="Secondary" variant="secondary" />
@@ -30,9 +42,21 @@ const seoContent = {
 		</ButtonGroup>
 	</ComponentExample>
 
-	<ComponentExample subheading="Sizes" code={`<Button label="Small" size="sm" />
+	<ComponentExample
+		subheading="Sizes"
+		htmlCode={`<button type="button" class="button button--primary button--sm">
+	<span class="button__label">Small</span>
+</button>
+<button type="button" class="button button--primary button--md">
+	<span class="button__label">Medium</span>
+</button>
+<button type="button" class="button button--primary button--lg">
+	<span class="button__label">Large</span>
+</button>`}
+		astroCode={`<Button label="Small" size="sm" />
 <Button label="Medium" size="md" />
-<Button label="Large" size="lg" />`}>
+<Button label="Large" size="lg" />`}
+	>
 		<ButtonGroup>
 			<Button label="Small" size="sm" />
 			<Button label="Medium" size="md" />
@@ -43,7 +67,15 @@ const seoContent = {
 	<ComponentExample
 		subheading="Icon positions"
 		description="Icons appear to the right of the label by default."
-		code={`<Button label="Icon on left" icon="link" iconPosition="left" />
+		htmlCode={`<button type="button" class="button button--primary button--md">
+	<i class="fa-regular fa-arrow-right fa-width-auto" aria-hidden="true"></i>
+	<span class="button__label">Icon on left</span>
+</button>
+<button type="button" class="button button--primary button--md">
+	<span class="button__label">Icon on right</span>
+	<i class="fa-regular fa-arrow-right fa-width-auto" aria-hidden="true"></i>
+</button>`}
+		astroCode={`<Button label="Icon on left" icon="link" iconPosition="left" />
 <Button label="Icon on right" icon="link" iconPosition="right" />`}
 	>
 		<ButtonGroup>
@@ -55,7 +87,45 @@ const seoContent = {
 	<ComponentExample
 		subheading="Icon-only buttons"
 		description="Give each icon-only button a label that describes its action. The examples show small, medium, and large in each variant."
-		code={`<Button iconOnly icon="link" label="Link" variant="primary" size="sm" />
+		htmlCode={`<button type="button" class="button button--primary button--sm button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--primary button--md button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--primary button--lg button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+
+<button type="button" class="button button--secondary button--sm button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--secondary button--md button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--secondary button--lg button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+
+<button type="button" class="button button--tertiary button--sm button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--tertiary button--md button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>
+<button type="button" class="button button--tertiary button--lg button--icon-only">
+	<i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+	<span class="button__label sr-only">Link</span>
+</button>`}
+		astroCode={`<Button iconOnly icon="link" label="Link" variant="primary" size="sm" />
 <Button iconOnly icon="link" label="Link" variant="primary" size="md" />
 <Button iconOnly icon="link" label="Link" variant="primary" size="lg" />
 <Button iconOnly icon="link" label="Link" variant="secondary" size="sm" />
@@ -93,14 +163,31 @@ const seoContent = {
 		</ButtonGroup>
 	</ComponentExample>
 
-	<ComponentExample subheading="Full-width buttons" code={`<Button label="Full-width button" fullWidth />`}>
+	<ComponentExample
+		subheading="Full-width buttons"
+		htmlCode={`<button type="button" class="button button--primary button--md button--full-width">
+	<span class="button__label">Full-width button</span>
+</button>`}
+		astroCode={`<Button label="Full-width button" fullWidth />`}
+	>
 		<Button label="Full-width button" fullWidth />
 	</ComponentExample>
 
-	<ComponentExample subheading="Button groups" code={`<ButtonGroup>
+	<ComponentExample
+		subheading="Button groups"
+		htmlCode={`<div class="button-group">
+	<button type="button" class="button button--primary button--md">
+		<span class="button__label">Save changes</span>
+	</button>
+	<button type="button" class="button button--secondary button--md">
+		<span class="button__label">Cancel</span>
+	</button>
+</div>`}
+		astroCode={`<ButtonGroup>
 	<Button label="Save changes" variant="primary" />
 	<Button label="Cancel" variant="secondary" />
-</ButtonGroup>`}>
+</ButtonGroup>`}
+	>
 		<ButtonGroup>
 			<Button label="Save changes" variant="primary" />
 			<Button label="Cancel" variant="secondary" />
@@ -109,7 +196,16 @@ const seoContent = {
 	<ComponentExample
 		subheading="Inverse buttons"
 		inverse
-		code={`<Button label="Primary" variant="primary" inverse />
+		htmlCode={`<button type="button" class="button button--primary button--md button--inverse">
+	<span class="button__label">Primary</span>
+</button>
+<button type="button" class="button button--secondary button--md button--inverse">
+	<span class="button__label">Secondary</span>
+</button>
+<button type="button" class="button button--tertiary button--md button--inverse">
+	<span class="button__label">Tertiary</span>
+</button>`}
+		astroCode={`<Button label="Primary" variant="primary" inverse />
 <Button label="Secondary" variant="secondary" inverse />
 <Button label="Tertiary" variant="tertiary" inverse />`}
 	>

@@ -6,6 +6,28 @@ Modules
 @use "helpers/prefix" as *;
 
 .content-block {
+	& > &__icon {
+		display: block;
+		font-size: token(size-sm-5);
+		margin-bottom: token(space-sm-5);
+	}
+
+	&__icon--brand-primary {
+		color: token(color-brand-primary);
+	}
+
+	&__icon--brand-secondary {
+		color: token(color-brand-secondary);
+	}
+
+	&__icon--content-subtle {
+		color: token(color-content-subtle);
+	}
+
+	&__icon--content-inverse {
+		color: token(color-content-inverse);
+	}
+
 	.eyebrow {
 		margin-bottom: token(space-xs-5);
 	}

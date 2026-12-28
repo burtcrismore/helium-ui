@@ -1,0 +1,85 @@
+---
+import { Code } from "astro:components";
+import ContentBlock from "../ContentBlock.astro";
+import "@styles/examples/_component-example.scss";
+
+interface Props {
+	subheading: string;
+	description?: string;
+	htmlCode: string;
+	astroCode?: string;
+	inverse?: boolean;
+}
+
+const {
+	subheading,
+	description,
+	htmlCode,
+	astroCode,
+	inverse = false
+} = Astro.props;
+---
+
+<ContentBlock
+	class="component-example"
+	{subheading}
+>
+	{description && <p>{description}</p>}
+
+	<div class="component-example__panel">
+		<div
+			class:list={["component-example__preview", { "component-example__preview--inverse": inverse }]}
+			data-surface={inverse ? "inverse" : undefined}
+		>
+			<slot />
+		</div>
+
+		<details class="component-example__details">
+			<summary class="component-example__summary">
+				View code
+				<span class="component-example__chevron" aria-hidden="true">
+					<i class="fa-regular fa-chevron-down"></i>
+				</span>
+			</summary>
+
+			<div class="component-example__toolbar">
+				{astroCode && (
+					<div class="component-example__tabs" aria-label={subheading} hidden>
+						<button type="button" class="component-example__tab">HTML</button>
+						<button type="button" class="component-example__tab">Astro</button>
+					</div>
+				)}
+				<span class="component-example__label">HTML</span>
+				<button type="button" class="component-example__copy" aria-label="Copy HTML code" hidden>
+					<span aria-hidden="true"><i class="fa-regular fa-copy"></i></span>
+					<span aria-hidden="true" hidden><i class="fa-regular fa-check"></i></span>
+				</button>
+				<span class="sr-only" role="status"></span>
+			</div>
+
+			<div class="component-example__tabpanel">
+				<Code
+					code={htmlCode}
+					lang="html"
+					class="component-example__code"
+					tabindex="0"
+				/>
+			</div>
+			{astroCode && (
+				<div class="component-example__tabpanel">
+					<span class="component-example__label">Astro</span>
+					<Code
+						code={astroCode}
+						lang="astro"
+						class="component-example__code"
+						tabindex="0"
+					/>
+				</div>
+			)}
+		</details>
+	</div>
+</ContentBlock>
+
+<script>
+	import "../../scripts/examples/component-example.js";
+</script>

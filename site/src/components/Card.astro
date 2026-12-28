@@ -11,6 +11,7 @@ const headerFields = ["eyebrow", "display1", "display2", "headline", "heading", 
 
 type CardHeader = Pick<
 	ContentBlockProps,
+	| "icon"
 	| (typeof headerFields)[number]
 	| "eyebrowTag" | "eyebrowId"
 	| "display1Tag" | "display2Tag"
@@ -50,7 +51,9 @@ const headerProps = { ...header };
 for (const field of headerFields) {
 	if (!headerProps[field]?.trim()) delete headerProps[field];
 }
-const hasHeader = headerFields.some(field => Boolean(headerProps[field]));
+const hasHeader =
+	Boolean(headerProps.icon) ||
+	headerFields.some(field => Boolean(headerProps[field]));
 const body = !listItem && Astro.slots.has("default") ? await Astro.slots.render("default") : "";
 const hasBody = Boolean(body.replace(/<!--[\s\S]*?-->/g, "").trim());
 

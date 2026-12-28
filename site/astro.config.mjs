@@ -79,7 +79,7 @@ export default defineConfig({
 								groups: [
 									{ name: 'styles', test: /[\\/]src[\\/]styles[\\/]styles\.scss(?:\?.*)?$/ },
 									{ name: 'button', test: /[\\/]src[\\/]styles[\\/]components[\\/]_button\.scss(?:\?.*)?$/ },
-									{ name: 'component-example', test: /[\\/]src[\\/]styles[\\/]patterns[\\/]_component-example\.scss(?:\?.*)?$/ },
+									{ name: 'component-example', test: /[\\/]src[\\/]styles[\\/]examples[\\/]_component-example\.scss(?:\?.*)?$/ },
 								],
 							},
 						},
@@ -107,7 +107,15 @@ export default defineConfig({
 		sitemap(),
 		purgecss({
 			dynamicAttributes: ['data-theme'],
-			safelist: ['none', 'svg-inline--fa', /^fa-/],
+			safelist: [
+				'none',
+				'svg-inline--fa',
+				/^fa-/,
+				'content-block__icon--brand-primary',
+				'content-block__icon--brand-secondary',
+				'content-block__icon--content-subtle',
+				'content-block__icon--content-inverse',
+			],
 		}),
 	],
 });

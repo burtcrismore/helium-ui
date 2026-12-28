@@ -4,7 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
 	const moonIcon = document.querySelector("#theme-toggle .icon-moon");
 
 	function updateIcons(theme) {
-		console.log("Theme:", theme);
+		toggleButton.setAttribute(
+			"aria-label",
+			theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+		);
 		sunIcon.classList.toggle("none", theme === "dark");
 		moonIcon.classList.toggle("none", theme === "light");
 	}
