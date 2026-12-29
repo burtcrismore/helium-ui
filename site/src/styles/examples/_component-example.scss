@@ -65,10 +65,9 @@
 
 	&__tabs:not([hidden]) {
 		display: flex;
-		gap: token(space-md-2);
+		gap: token(space-xs-2);
 	}
 
-	&__tab,
 	&__copy,
 	&__label {
 		padding: token(space-sm-3) token(space-0);
@@ -88,9 +87,17 @@
 		}
 	}
 
-	&__tab[aria-selected="true"] {
-		box-shadow: inset 0 -2px currentColor;
-		font-weight: token(type-weight-button);
+	&__tab {
+		padding: token(space-xs-2) token(space-sm-1);
+		border-radius: token(radius-full);
+
+		&:hover {
+			background-color: token(color-surface-subtle);
+		}
+
+		&[aria-selected="true"] {
+			background-color: token(color-action-secondary);
+		}
 	}
 
 	&__copy {
