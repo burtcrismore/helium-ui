@@ -14,7 +14,8 @@ Footer
 */
 .footer {
 	padding: token(space-md-4) 0;
-	border-top: 1px solid token(color-border-subtle);
+	border-top: 3px solid transparent;
+	border-image: token(color-accent-gradient-spectrum) 1;
 
 	&__notice {
 		display: flex;

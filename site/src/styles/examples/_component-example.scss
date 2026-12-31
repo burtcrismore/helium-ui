@@ -5,13 +5,13 @@
 
 	&__panel {
 		margin-top: token(space-sm-3);
-		border: 1px solid token(color-border-default);
+		border: 1px solid token(color-border-subtle);
 		border-radius: token(radius-md);
 	}
 
 	&__preview {
 		padding: token(space-md-2);
-		background-color: token(color-surface-subtle);
+		background-color: token(color-surface-default);
 		border-radius: token(radius-md) token(radius-md) 0 0;
 
 		&--inverse {
@@ -21,7 +21,7 @@
 	}
 
 	&__details {
-		border-top: 1px solid token(color-border-default);
+		border-top: 1px solid token(color-border-subtle);
 	}
 
 	&__summary {
@@ -55,7 +55,7 @@
 		align-items: center;
 		flex-wrap: wrap;
 		padding: token(space-0) token(space-md-2);
-		border-top: 1px solid token(color-border-default);
+		border-top: 1px solid token(color-border-subtle);
 
 		[role="status"]:not(.sr-only) {
 			flex-basis: 100%;

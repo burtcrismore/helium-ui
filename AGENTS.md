@@ -31,6 +31,8 @@ Check the installed Astro version before applying documentation guidance.
 - Reuse established components, design tokens, Sass utilities, and patterns.
 - Prefer simple, maintainable solutions over unnecessary abstractions.
 - Do not introduce new dependencies or change existing architecture without approval.
+- Keep Helium framework functions, mixins and generators in `tools/` generic and configurable. Keep website branding and decorative treatments out of reusable component defaults.
+- Keep website design independent of framework utility development. A website treatment alone does not justify a new framework utility.
 
 ## Code Quality
 
@@ -40,14 +42,31 @@ Check the installed Astro version before applying documentation guidance.
 - Use native Astro, HTML, JavaScript, and SCSS features where appropriate.
 - Follow existing SCSS architecture, including established variables, mixins, functions, and nesting conventions.
 - Preserve accessibility and responsive behavior.
-- Keep all site-specific styles in the src/styles/ directory.
-- Organize SCSS files according to the existing folder structure and naming conventions.
-- Do not introduce inline styles or embedded <style> blocks in Astro components.
-- Import the appropriate SCSS partial into the corresponding Astro component or layout when needed.
-- Reuse existing styles and utilities before creating new SCSS files.
 - Place each prop on a separate line when an Astro component has multiple props.
 - Preserve existing indentation, whitespace, and section commenting conventions.
 - Reference existing files for formatting conventions before creating new files.
+
+## Stylesheet Architecture
+
+- Keep website styles in `site/src/styles/`. Reuse the stylesheet that owns the responsibility. Name SCSS partials in lowercase kebab-case with a leading underscore.
+- Use external SCSS only. Do not use Astro scoped styles, embedded `<style>` blocks (including `is:global`) or inline styles in components, layouts or pages.
+- Load shared styles through `styles.scss`. Import selectively loaded partials in the corresponding Astro component, layout or page.
+
+| Directory | Responsibility |
+|---|---|
+| `base/` | Settings, resets and document defaults |
+| `tokens/` | Design values and semantic mappings |
+| `helpers/` | Sass helpers and shared layout infrastructure |
+| `content/` | Foundational text, links, images and tables |
+| `structure/` | Layout and content structure such as ContentGrid and ContentBlock |
+| `components/` | Independent components and their variants |
+| `patterns/` | Reusable compositions of components and content. A page section alone does not qualify. |
+| `regions/` | Website regions such as the header and footer |
+| `themes/` | Shared, opt-in website design treatments loaded through the global stylesheet |
+| `utilities/` | Focused, reusable styling utilities |
+| `examples/` | Documentation example presentation |
+
+Name theme classes by visual purpose, independent of the first page or component that uses them. Apply them explicitly and leave layout and spacing to the consumer. Keep these treatments distinct from light and dark modes and explicit inverse variants.
 
 ## Development Principles
 
@@ -59,13 +78,15 @@ Check the installed Astro version before applying documentation guidance.
 ## Styling Ownership and Contextual Overrides
 
 - Define default styles at their source so reusable components provide a consistent foundation across implementations.
-- Allow consuming components and patterns to apply contextual overrides when their design requires them.
-- Keep overrides targeted, intentional, and scoped to the consuming component or pattern.
-- Maintain a clear separation between a reusable component's internal styling and its surrounding layout.
+- Scope contextual overrides to the consuming component or pattern and respect the styling approval boundaries above.
 - Avoid blanket resets that unnecessarily replace established default styles.
 - Prefer stylesheet-based contextual overrides over introducing component props solely for styling adjustments.
 - Use existing design tokens for both default styles and contextual overrides.
 
+## Utility Conventions
+
+- Introduce single-property or semantic utilities only for demonstrated, reusable needs. Generate only the variants and breakpoints those needs justify.
+- Use utilities in moderation for readable HTML and simple layout composition. Keep cohesive styling in the owning stylesheet instead of assembling long utility lists.
 
 ## CSS Property Conventions
 
@@ -117,12 +138,15 @@ Check the installed Astro version before applying documentation guidance.
 - Do not add, modify, or remove design tokens without explicit approval.
 - If an appropriate token does not exist, stop and discuss the requirement before proposing a workaround.
 - Respect the existing distinction between base and semantic tokens.
+- Name semantic colors by purpose first. Follow `color-` with the role (`surface`, `content`, `border`, `action`, `brand` or `accent`), then any treatment and qualifiers, as in `color-surface-gradient-spectrum` and `color-accent-gradient-spectrum`.
+- Preserve qualifier order, including `inverse` before `hover`. Select tokens by their intended role even when values match.
 
 ## Approval & Workflow
 
 - Review relevant existing code before suggesting changes.
 - Explain the proposed approach and any significant tradeoffs.
 - Wait for explicit approval before modifying files.
+- Obtain explicit approval before creating, relocating, renaming or removing stylesheets or directories. A visual change alone does not authorize these operations. Identify affected paths, ownership, rationale and import changes in the proposal.
 - Make only the approved changes; avoid unrelated refactoring.
 - Do not commit, push, or deploy without explicit approval.
 - Summarize changes and validation results for review.

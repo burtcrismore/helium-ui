@@ -3,6 +3,8 @@
 Modules
 ================================================= 
 */
+@use "sass:color";
+@use "sass:map";
 @use "base/settings" as *;
 @use "mixins/tokens/tokens-color" as *;
 @use "helpers/prefix" as *;
@@ -13,150 +15,329 @@ Tokens
 ================================================= 
 */
 $token-color-map: (
-	"carbon-000": hsl(220, 25%, 98%),
-	"carbon-100": hsl(220, 25%, 95%),
-	"carbon-200": hsl(220, 25%, 85%),
-	"carbon-300": hsl(220, 25%, 75%),
-	"carbon-400": hsl(220, 25%, 65%),
-	"carbon-500": hsl(220, 25%, 55%),
-	"carbon-600": hsl(220, 25%, 45%),
-	"carbon-700": hsl(220, 25%, 35%),
-	"carbon-800": hsl(220, 25%, 25%),
-	"carbon-900": hsl(220, 25%, 15%),
-	"carbon-1000": hsl(220, 25%, 5%),
+	// Expressive
+	"ion-100": oklch(96.7042% 0.015902 253.901),
+	"ion-200": oklch(90.2617% 0.044618 249.361),
+	"ion-300": oklch(79.3247% 0.094530 245.892),
+	"ion-400": oklch(67.3115% 0.141430 247.413),
+	"ion-500": oklch(57.2572% 0.161342 257.572),
+	"ion-600": oklch(47.6330% 0.165732 262.271),
+	"ion-700": oklch(40.7587% 0.139736 263.716),
+	"ion-800": oklch(32.4332% 0.105442 265.276),
+	"ion-900": oklch(25.5015% 0.076192 264.754),
+	"ion-1000": oklch(17.6870% 0.046217 269.666),
+
+	"plasma-100": oklch(96.9563% 0.014687 281.958),
+	"plasma-200": oklch(90.0653% 0.044110 278.449),
+	"plasma-300": oklch(78.9295% 0.081050 280.462),
+	"plasma-400": oklch(64.9198% 0.119883 281.438),
+	"plasma-500": oklch(54.0375% 0.143297 280.954),
+	"plasma-600": oklch(48.0086% 0.160865 281.906),
+	"plasma-700": oklch(40.9751% 0.141240 282.246),
+	"plasma-800": oklch(32.1535% 0.105105 283.133),
+	"plasma-900": oklch(25.1281% 0.074712 282.907),
+	"plasma-1000": oklch(18.0732% 0.040450 281.572),
+
+	"nebula-100": oklch(96.9523% 0.018313 306.668),
+	"nebula-200": oklch(89.9534% 0.043119 306.526),
+	"nebula-300": oklch(78.9086% 0.080521 307.324),
+	"nebula-400": oklch(64.7556% 0.113381 307.403),
+	"nebula-500": oklch(56.9977% 0.134512 307.637),
+	"nebula-600": oklch(47.9186% 0.144616 308.916),
+	"nebula-700": oklch(41.0746% 0.124741 308.729),
+	"nebula-800": oklch(32.1227% 0.100172 309.034),
+	"nebula-900": oklch(24.8937% 0.060794 309.440),
+	"nebula-1000": oklch(17.9839% 0.034459 309.154),
+
+	"aurora-100": oklch(97.0246% 0.015932 358.030),
+	"aurora-200": oklch(87.9146% 0.043298 355.965),
+	"aurora-300": oklch(74.7419% 0.087596 357.795),
+	"aurora-400": oklch(64.9856% 0.114380 357.028),
+	"aurora-500": oklch(56.9552% 0.136504 357.221),
+	"aurora-600": oklch(47.9035% 0.140355 356.580),
+	"aurora-700": oklch(40.9045% 0.120290 357.817),
+	"aurora-800": oklch(32.0901% 0.089929 357.778),
+	"aurora-900": oklch(24.9952% 0.061458 358.801),
+	"aurora-1000": oklch(17.9766% 0.032586 359.597),
+
+	"ember-100": oklch(96.9238% 0.013467 60.573),
+	"ember-200": oklch(90.9242% 0.040401 63.655),
+	"ember-300": oklch(83.6590% 0.083355 62.727),
+	"ember-400": oklch(70.0460% 0.129495 59.254),
+	"ember-500": oklch(56.9616% 0.139105 55.973),
+	"ember-600": oklch(48.0724% 0.121960 53.036),
+	"ember-700": oklch(41.1310% 0.106076 51.315),
+	"ember-800": oklch(31.9697% 0.083911 50.508),
+	"ember-900": oklch(25.0451% 0.057575 49.706),
+	"ember-1000": oklch(18.0663% 0.031237 45.636),
+
+	// Functional
+	"photon-100": oklch(96.9475% 0.017203 219.649),
+	"photon-200": oklch(90.0612% 0.043307 216.717),
+	"photon-300": oklch(78.9123% 0.079888 218.771),
+	"photon-400": oklch(66.9537% 0.099895 220.712),
+	"photon-500": oklch(56.9349% 0.105169 222.884),
+	"photon-600": oklch(48.0330% 0.088685 223.051),
+	"photon-700": oklch(41.0990% 0.076281 223.753),
+	"photon-800": oklch(31.9920% 0.059763 223.365),
+	"photon-900": oklch(25.0409% 0.045415 224.994),
+	"photon-1000": oklch(18.0671% 0.024795 225.260),
+
+	"oxygen-100": oklch(97.1236% 0.020552 156.829),
+	"oxygen-200": oklch(90.0519% 0.050498 158.648),
+	"oxygen-300": oklch(79.1000% 0.090237 159.060),
+	"oxygen-400": oklch(66.8766% 0.119544 159.198),
+	"oxygen-500": oklch(57.1062% 0.122865 158.673),
+	"oxygen-600": oklch(48.0675% 0.110501 158.847),
+	"oxygen-700": oklch(41.0533% 0.090336 159.968),
+	"oxygen-800": oklch(32.0750% 0.065727 159.823),
+	"oxygen-900": oklch(24.8486% 0.039006 160.760),
+	"oxygen-1000": oklch(18.1603% 0.022647 157.657),
+
+	"solar-100": oklch(96.9604% 0.020388 81.782),
+	"solar-200": oklch(89.9930% 0.060490 82.515),
+	"solar-300": oklch(79.0752% 0.104962 81.387),
+	"solar-400": oklch(66.8906% 0.131960 77.791),
+	"solar-500": oklch(57.0441% 0.118987 75.993),
+	"solar-600": oklch(48.1484% 0.100343 74.258),
+	"solar-700": oklch(40.8588% 0.084884 71.670),
+	"solar-800": oklch(32.0590% 0.065200 69.414),
+	"solar-900": oklch(25.0401% 0.039536 68.959),
+	"solar-1000": oklch(18.1858% 0.024562 69.800),
+
+	"fusion-100": oklch(96.9134% 0.015135 17.418),
+	"fusion-200": oklch(89.9818% 0.047306 16.451),
+	"fusion-300": oklch(79.0553% 0.084385 17.281),
+	"fusion-400": oklch(67.0155% 0.125139 17.231),
+	"fusion-500": oklch(57.0559% 0.153748 17.011),
+	"fusion-600": oklch(48.1028% 0.150121 17.102),
+	"fusion-700": oklch(40.9545% 0.129959 18.220),
+	"fusion-800": oklch(32.0289% 0.096161 17.580),
+	"fusion-900": oklch(24.9796% 0.058931 19.081),
+	"fusion-1000": oklch(18.1498% 0.034693 17.979),
+
+	// Neutral
+	"carbon-000": oklch(100.0000% 0.000000 0.000),
+	"carbon-100": oklch(97.3232% 0.004130 271.370),
+	"carbon-200": oklch(90.8855% 0.014646 264.494),
+	"carbon-300": oklch(79.0915% 0.021281 264.446),
+	"carbon-400": oklch(64.9192% 0.027010 265.491),
+	"carbon-500": oklch(52.7895% 0.034893 266.910),
+	"carbon-600": oklch(48.0924% 0.031171 264.223),
+	"carbon-700": oklch(40.9177% 0.032041 266.190),
+	"carbon-800": oklch(32.1012% 0.028552 265.264),
+	"carbon-900": oklch(25.2732% 0.028061 266.448),
+	"carbon-1000": oklch(17.9016% 0.019253 270.112),
 
 	"carbon-transparent-100": hsla(220, 25%, 5%, token(opacity-disabled)),
 	"carbon-transparent-200": hsla(220, 25%, 5%, token(opacity-muted)),
 	"carbon-transparent-300": hsla(220, 25%, 5%, token(opacity-overlay)),
-
-	"ion-100": hsl(220, 75%, 95%),
-	"ion-200": hsl(220, 75%, 85%),
-	"ion-300": hsl(220, 75%, 75%),
-	"ion-400": hsl(220, 75%, 65%),
-	"ion-500": hsl(220, 75%, 55%),
-	"ion-600": hsl(220, 75%, 45%),
-	"ion-700": hsl(220, 75%, 35%),
-	"ion-800": hsl(220, 75%, 25%),
-	"ion-900": hsl(220, 75%, 15%),
-	"ion-1000": hsl(220, 75%, 5%),
-
-	"plasma-100": hsl(265, 65%, 95%),
-	"plasma-200": hsl(265, 65%, 85%),
-	"plasma-300": hsl(265, 65%, 75%),
-	"plasma-400": hsl(265, 65%, 65%),
-	"plasma-500": hsl(265, 65%, 55%),
-	"plasma-600": hsl(265, 65%, 45%),
-	"plasma-700": hsl(265, 65%, 35%),
-	"plasma-800": hsl(265, 65%, 25%),
-	"plasma-900": hsl(265, 65%, 15%),
-	"plasma-1000": hsl(265, 65%, 5%),
-
-	"photon-100": hsl(190, 70%, 95%),
-	"photon-200": hsl(190, 70%, 85%),
-	"photon-300": hsl(190, 70%, 75%),
-	"photon-400": hsl(190, 70%, 65%),
-	"photon-500": hsl(190, 70%, 55%),
-	"photon-600": hsl(190, 70%, 45%),
-	"photon-700": hsl(190, 70%, 35%),
-	"photon-800": hsl(190, 70%, 25%),
-	"photon-900": hsl(190, 70%, 15%),
-	"photon-1000": hsl(190, 70%, 5%),
-
-	"oxygen-100": hsl(145, 55%, 95%),
-	"oxygen-200": hsl(145, 55%, 85%),
-	"oxygen-300": hsl(145, 55%, 75%),
-	"oxygen-400": hsl(145, 55%, 65%),
-	"oxygen-500": hsl(145, 55%, 55%),
-	"oxygen-600": hsl(145, 55%, 45%),
-	"oxygen-700": hsl(145, 55%, 35%),
-	"oxygen-800": hsl(145, 55%, 25%),
-	"oxygen-900": hsl(145, 55%, 15%),
-	"oxygen-1000": hsl(145, 55%, 5%),
-
-	"solar-100": hsl(40, 85%, 95%),
-	"solar-200": hsl(40, 85%, 85%),
-	"solar-300": hsl(40, 85%, 75%),
-	"solar-400": hsl(40, 85%, 65%),
-	"solar-500": hsl(40, 85%, 55%),
-	"solar-600": hsl(40, 85%, 45%),
-	"solar-700": hsl(40, 85%, 35%),
-	"solar-800": hsl(40, 85%, 25%),
-	"solar-900": hsl(40, 85%, 15%),
-	"solar-1000": hsl(40, 85%, 5%),
-
-	"fusion-100": hsl(0, 65%, 95%),
-	"fusion-200": hsl(0, 65%, 85%),
-	"fusion-300": hsl(0, 65%, 75%),
-	"fusion-400": hsl(0, 65%, 65%),
-	"fusion-500": hsl(0, 65%, 55%),
-	"fusion-600": hsl(0, 65%, 45%),
-	"fusion-700": hsl(0, 65%, 35%),
-	"fusion-800": hsl(0, 65%, 25%),
-	"fusion-900": hsl(0, 65%, 15%),
-	"fusion-1000": hsl(0, 65%, 5%),
 );
 
+/*
+=================================================
+Brand gradients
+=================================================
+*/
+$token-color-gradient-map: (
+	"surface-spectrum-light": linear-gradient(
+		to right,
+		color.mix(map.get($token-color-map, "ion-100"), map.get($token-color-map, "ion-200"), 60%, $method: srgb),
+		color.mix(map.get($token-color-map, "plasma-100"), map.get($token-color-map, "plasma-200"), 40%, $method: srgb),
+		color.mix(map.get($token-color-map, "nebula-100"), map.get($token-color-map, "nebula-200"), 45%, $method: srgb),
+		color.mix(map.get($token-color-map, "aurora-100"), map.get($token-color-map, "aurora-200"), 45%, $method: srgb),
+		color.mix(map.get($token-color-map, "ember-100"), map.get($token-color-map, "ember-200"), 45%, $method: srgb)
+	),
+	"surface-spectrum-dark": (
+		radial-gradient(
+			ellipse 65% 100% at top right,
+			color.change(map.get($token-color-map, "ember-300"), $alpha: 0.24),
+			color.change(map.get($token-color-map, "ember-300"), $alpha: 0)
+		),
+		linear-gradient(
+			to right,
+			map.get($token-color-map, "ion-900"),
+			map.get($token-color-map, "ion-800"),
+			map.get($token-color-map, "plasma-800"),
+			map.get($token-color-map, "nebula-800"),
+			map.get($token-color-map, "aurora-800")
+		)
+	),
+	"accent-spectrum": linear-gradient(
+		to right,
+		map.get($token-color-map, "ion-400"),
+		map.get($token-color-map, "plasma-500"),
+		map.get($token-color-map, "nebula-400"),
+		map.get($token-color-map, "aurora-300"),
+		map.get($token-color-map, "ember-300")
+	)
+);
+
+/*
+=================================================
+Semantic colors
+=================================================
+*/
 $token-color-light: (
 	"brand-primary": "ion-600",
-	"brand-secondary": "plasma-600",
+	"brand-secondary": "plasma-500",
 
-	"surface-page": "carbon-000",
+	"surface-page": "carbon-100",
 	"surface-default": "carbon-000",
-	"surface-subtle": "carbon-100",
-	"surface-strong": "carbon-600",
+	"surface-subtle": "carbon-200",
+	"surface-strong": "carbon-500",
 	"surface-inverse": "carbon-900",
-	"surface-info": "photon-100",
-	"surface-success": "oxygen-100",
-	"surface-warning": "solar-100",
-	"surface-danger": "fusion-100",
+	"surface-disabled": "carbon-200",
 
 	"content-default": "carbon-900",
-	"content-subtle": "carbon-700",
+	"content-subtle": "carbon-600",
 	"content-inverse": "carbon-100",
+	"content-disabled": "carbon-500",
 	"content-link-default": "ion-600",
 	"content-link-default-hover": "ion-700",
 	"content-link-inverse": "ion-300",
 	"content-link-inverse-hover": "ion-200",
-	"content-info": "photon-800",
-	"content-success": "oxygen-800",
-	"content-warning": "solar-800",
-	"content-danger": "fusion-700",
 
-	"border-default": "carbon-300",
 	"border-subtle": "carbon-200",
-	"border-strong": "carbon-500",
-	"border-inverse": "carbon-100",
+	"border-default": "carbon-500",
+	"border-strong": "carbon-700",
+	"border-inverse": "carbon-400",
 	"border-focus": "ion-600",
 	"border-focus-inverse": "ion-300",
-	"border-info": "photon-700",
-	"border-success": "oxygen-700",
-	"border-warning": "solar-700",
-	"border-danger": "fusion-500",
 
 	"action-primary": "ion-600",
 	"action-primary-hover": "ion-700",
 	"action-content-primary": "carbon-000",
-	"action-primary-inverse": "ion-300",
-	"action-primary-inverse-hover": "ion-200",
-	"action-content-primary-inverse": "carbon-900",
 
 	"action-secondary": "carbon-200",
-	"action-secondary-hover": "carbon-400",
+	"action-secondary-hover": "carbon-300",
 	"action-content-secondary": "carbon-900",
-	"action-secondary-inverse": "carbon-200",
-	"action-secondary-inverse-hover": "carbon-400",
-	"action-content-secondary-inverse": "carbon-900",
 
 	"action-content-tertiary": "ion-600",
 	"action-content-tertiary-hover": "ion-700",
+
+	"action-border-outline": "ion-600",
+	"action-content-outline": "ion-600",
+	"action-outline-hover": "ion-100",
+
+	"action-primary-inverse": "ion-300",
+	"action-primary-inverse-hover": "ion-200",
+	"action-content-primary-inverse": "ion-900",
+
+	"action-secondary-inverse": "carbon-800",
+	"action-secondary-inverse-hover": "carbon-700",
+	"action-content-secondary-inverse": "carbon-100",
+
 	"action-content-tertiary-inverse": "ion-300",
 	"action-content-tertiary-inverse-hover": "ion-200",
+
+	"action-border-outline-inverse": "ion-300",
+	"action-content-outline-inverse": "ion-300",
+	"action-outline-inverse-hover": "ion-900",
+
+	"surface-info": "photon-100",
+	"content-info": "photon-700",
+	"border-info": "photon-500",
+
+	"surface-success": "oxygen-100",
+	"content-success": "oxygen-700",
+	"border-success": "oxygen-500",
+
+	"surface-warning": "solar-100",
+	"content-warning": "solar-700",
+	"border-warning": "solar-500",
+
+	"surface-danger": "fusion-100",
+	"content-danger": "fusion-700",
+	"border-danger": "fusion-500",
+
+	"surface-gradient-spectrum": "surface-spectrum-light",
+	"accent-gradient-spectrum": "accent-spectrum",
 );
 
 $token-color-dark: (
-	"surface-page": "carbon-900"
+	"brand-primary": "ion-600",
+	"brand-secondary": "plasma-500",
+
+	"surface-page": "carbon-1000",
+	"surface-default": "carbon-900",
+	"surface-subtle": "carbon-800",
+	"surface-strong": "carbon-600",
+	"surface-inverse": "carbon-100",
+	"surface-disabled": "carbon-800",
+
+	"content-default": "carbon-100",
+	"content-subtle": "carbon-300",
+	"content-inverse": "carbon-900",
+	"content-disabled": "carbon-400",
+	"content-link-default": "ion-300",
+	"content-link-default-hover": "ion-200",
+	"content-link-inverse": "ion-600",
+	"content-link-inverse-hover": "ion-700",
+
+	"border-subtle": "carbon-800",
+	"border-default": "carbon-400",
+	"border-strong": "carbon-200",
+	"border-inverse": "carbon-500",
+	"border-focus": "ion-300",
+	"border-focus-inverse": "ion-600",
+
+	"action-primary": "ion-300",
+	"action-primary-hover": "ion-200",
+	"action-content-primary": "ion-900",
+
+	"action-secondary": "carbon-800",
+	"action-secondary-hover": "carbon-700",
+	"action-content-secondary": "carbon-100",
+
+	"action-content-tertiary": "ion-300",
+	"action-content-tertiary-hover": "ion-200",
+
+	"action-border-outline": "ion-300",
+	"action-content-outline": "ion-300",
+	"action-outline-hover": "ion-900",
+
+	"action-primary-inverse": "ion-600",
+	"action-primary-inverse-hover": "ion-700",
+	"action-content-primary-inverse": "carbon-000",
+
+	"action-secondary-inverse": "carbon-200",
+	"action-secondary-inverse-hover": "carbon-300",
+	"action-content-secondary-inverse": "carbon-900",
+
+	"action-content-tertiary-inverse": "ion-600",
+	"action-content-tertiary-inverse-hover": "ion-700",
+
+	"action-border-outline-inverse": "ion-600",
+	"action-content-outline-inverse": "ion-600",
+	"action-outline-inverse-hover": "ion-100",
+
+	"surface-info": "photon-900",
+	"content-info": "photon-300",
+	"border-info": "photon-400",
+
+	"surface-success": "oxygen-900",
+	"content-success": "oxygen-300",
+	"border-success": "oxygen-400",
+
+	"surface-warning": "solar-900",
+	"content-warning": "solar-300",
+	"border-warning": "solar-400",
+
+	"surface-danger": "fusion-900",
+	"content-danger": "fusion-300",
+	"border-danger": "fusion-400",
+
+	"surface-gradient-spectrum": "surface-spectrum-dark",
+	"accent-gradient-spectrum": "accent-spectrum",
 );
 
 $token-color-name: "color";
 
-@include tokens-color($prefix, $token-color-name, $token-color-map, $token-color-light, $token-color-dark);
+@include tokens-color(
+	$prefix,
+	$token-color-name,
+	map.merge($token-color-map, $token-color-gradient-map),
+	$token-color-light,
+	$token-color-dark
+);

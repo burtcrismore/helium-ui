@@ -12,9 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		moonIcon.classList.toggle("none", theme === "light");
 	}
 
-	const savedTheme = localStorage.getItem("theme") || "light";
-	document.documentElement.setAttribute("data-theme", savedTheme);
-	updateIcons(savedTheme);
+	updateIcons(document.documentElement.dataset.theme);
 
 	toggleButton.addEventListener("click", () => {
 		const currentTheme = document.documentElement.getAttribute("data-theme");

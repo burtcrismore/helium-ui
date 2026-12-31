@@ -12,6 +12,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
+		<!-- Apply the saved theme before first paint. -->
+		<script is:inline>
+			document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+		</script>
+
 		<!-- Page Title & Description -->
 		<title>{ seoContent.title }</title>
 		<meta name="description" content={ seoContent.description } />
