@@ -6,6 +6,8 @@ type TextTag =
   | "p" | "span" | "div";
 
 interface Props extends HTMLAttributes<"div"> {
+  accent?: "spectrum" | "ion" | "plasma" | "nebula" | "aurora" | "ember" | "inherit";
+
   icon?: {
     name: string;
     style?: "regular" | "brands";
@@ -45,6 +47,7 @@ interface Props extends HTMLAttributes<"div"> {
 
 const {
   class: className,
+  accent,
   icon,
 
   eyebrow,
@@ -78,6 +81,13 @@ const {
 ---
 
 <div {...attrs} class:list={["content-block", className]}>
+  {accent && !icon && (
+    <span
+      class:list={["content-block__accent", `content-block__accent--${accent}`]}
+      aria-hidden="true"
+    ></span>
+  )}
+
   {icon && (
     <i
       class:list={[

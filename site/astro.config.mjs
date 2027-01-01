@@ -111,6 +111,7 @@ export default defineConfig({
 				'none',
 				'svg-inline--fa',
 				/^fa-/,
+				/^content-block__accent(?:--(?:spectrum|ion|plasma|nebula|aurora|ember|inherit))?$/,
 				'content-block__icon--brand-primary',
 				'content-block__icon--brand-secondary',
 				'content-block__icon--content-subtle',

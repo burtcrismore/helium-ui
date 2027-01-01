@@ -251,8 +251,26 @@ $token-color-light: (
 	"content-danger": "fusion-700",
 	"border-danger": "fusion-500",
 
+	"surface-accent-ion": "ion-400",
+	"surface-accent-plasma": "plasma-500",
+	"surface-accent-nebula": "nebula-400",
+	"surface-accent-aurora": "aurora-300",
+	"surface-accent-ember": "ember-300",
+
+	"surface-accent-ion-subtle": "ion-100",
+	"surface-accent-plasma-subtle": "plasma-100",
+	"surface-accent-nebula-subtle": "nebula-100",
+	"surface-accent-aurora-subtle": "aurora-100",
+	"surface-accent-ember-subtle": "ember-100",
+
+	"content-accent-ion": "ion-700",
+	"content-accent-plasma": "plasma-700",
+	"content-accent-nebula": "nebula-700",
+	"content-accent-aurora": "aurora-700",
+	"content-accent-ember": "ember-700",
+
 	"surface-gradient-spectrum": "surface-spectrum-light",
-	"accent-gradient-spectrum": "accent-spectrum",
+	"surface-accent-gradient-spectrum": "accent-spectrum",
 );
 
 $token-color-dark: (
@@ -328,8 +346,26 @@ $token-color-dark: (
 	"content-danger": "fusion-300",
 	"border-danger": "fusion-400",
 
+	"surface-accent-ion": "ion-400",
+	"surface-accent-plasma": "plasma-500",
+	"surface-accent-nebula": "nebula-400",
+	"surface-accent-aurora": "aurora-300",
+	"surface-accent-ember": "ember-300",
+
+	"surface-accent-ion-subtle": "ion-900",
+	"surface-accent-plasma-subtle": "plasma-900",
+	"surface-accent-nebula-subtle": "nebula-900",
+	"surface-accent-aurora-subtle": "aurora-900",
+	"surface-accent-ember-subtle": "ember-900",
+
+	"content-accent-ion": "ion-300",
+	"content-accent-plasma": "plasma-300",
+	"content-accent-nebula": "nebula-300",
+	"content-accent-aurora": "aurora-300",
+	"content-accent-ember": "ember-300",
+
 	"surface-gradient-spectrum": "surface-spectrum-dark",
-	"accent-gradient-spectrum": "accent-spectrum",
+	"surface-accent-gradient-spectrum": "accent-spectrum",
 );
 
 $token-color-name: "color";

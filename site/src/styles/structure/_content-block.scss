@@ -6,6 +6,29 @@ Modules
 @use "helpers/prefix" as *;
 
 .content-block {
+	&__accent {
+		display: block;
+		flex-shrink: 0;
+		width: token(size-md-5);
+		height: token(space-xs-2);
+		margin-bottom: token(space-xs-5);
+		border-radius: token(radius-full);
+
+		&--spectrum {
+			background-image: token(color-surface-accent-gradient-spectrum);
+		}
+
+		@each $palette in ion, plasma, nebula, aurora, ember {
+			&--#{$palette} {
+				background-color: token(color-surface-accent-#{$palette});
+			}
+		}
+
+		&--inherit {
+			background-color: currentColor;
+		}
+	}
+
 	& > &__icon {
 		display: block;
 		font-size: token(size-sm-5);
